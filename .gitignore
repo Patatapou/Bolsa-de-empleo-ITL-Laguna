@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Builds y cobertura
+dist/
+build/
+coverage/
+.vite/
+
+# Logs
+*.log
+logs/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Archivos temporales
+*.tmp
+*.temp
