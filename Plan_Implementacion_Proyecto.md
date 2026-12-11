@@ -1,6 +1,6 @@
 # Plan de Implementación — Bolsa de empleo ITL / Laguna
 
-> **Documento maestro del proyecto.** Lo lee el modelo ejecutor (OpenCode Go) al inicio de cada fase y lo consulta todo el equipo (Maik, Bryan y Hugo).
+> **Documento maestro del proyecto.** Lo lee el modelo ejecutor (OpenCode Go) al inicio de cada fase y lo consulta todo el equipo (Jose Miguel, Juan Hugo y Bryan).
 > Este plan **no contiene código a propósito**: define el *qué*, el *orden* y las *reglas*. El *cómo* lo resuelve el ejecutor, validando con el desarrollador mediante `grill-me`.
 > **Versión 2:** ajustada a la rúbrica de la materia (MongoDB local, OCI con PM2 + Nginx, CRUD completo, solo admin elimina, demo de 5 min) y al reparto de roles del equipo. Si el plan y la rúbrica difieren, gana la rúbrica.
 > Solo se editan las secciones marcadas **(actualizable)**: sección 6 completa. Todo lo demás cambia únicamente si el dueño del repositorio (Maik) lo autoriza.
@@ -93,7 +93,7 @@ Regla práctica: en una fase solo-backend se usa `grill-me` (+ `find-skills` si 
 ## 3. Contexto del proyecto
 
 ### 3.1 Objetivo
-Este proyecto es el **tema #2 del catálogo** de la materia *Desarrollo Web FullStack I*: **Bolsa de empleo ITL / Laguna** (entidad **Vacante**; módulos clave: listado, filtro por modalidad/municipio, detalle y publicar vacante). Se entrega como una app **MERN** con API CRUD sobre **MongoDB local**, SPA en React, autenticación JWT con rol admin, **publicada en la instancia OCI** y lista para una **demo de máximo 5 minutos**.
+Este proyecto es **Bolsa de empleo ITL / Laguna** para la materia *Desarrollo Web FullStack I* (entidad **Vacante**; módulos clave: listado, filtro por modalidad/municipio, detalle y publicar vacante). Se entrega como una app **MERN** con API CRUD sobre **MongoDB local**, SPA en React, autenticación JWT con rol admin, **publicada en la instancia OCI** y lista para una **demo de máximo 5 minutos**.
 
 > **La rúbrica de la materia manda.** Lo obligatorio está en 3.10. Si este plan y la rúbrica difieren, gana la rúbrica y se corrige el plan.
 
@@ -116,11 +116,11 @@ Tres personas, **trabajo lineal** (una a la vez) para evitar conflictos de merge
 
 | Persona | Rol (según la rúbrica) | Fases |
 |---|---|---|
-| **Maik** | Gobierno + Integración/OCI + backend base | 0, 1, 2, 7 |
-| **Hugo** | Backend | 3, 4 |
-| **Bryan** | Frontend | 5, 6 |
+| **Jose Miguel Esparza Mota** | Gobierno + Integración/OCI + backend base | 0, 1, 2, 7 |
+| **Juan Hugo Ponce Gonzalez** | Backend | 3, 4 |
+| **Bryan Hernandez Saldivar** | Frontend | 5, 6 |
 
-**Servidor:** la app vive en la instancia **Rocky Linux de Oracle Cloud de Maik** (acceso por SSH). El profesor asigna un subdominio por equipo apuntando a la IP pública. **Bryan y Hugo no tienen acceso a la instancia**: solo Maik despliega, desde `main`.
+**Servidor:** la app vive en la instancia **Rocky Linux de Oracle Cloud de Jose Miguel** (acceso por SSH). El profesor asigna un subdominio por equipo apuntando a la IP pública. **Bryan y Juan Hugo no tienen acceso a la instancia**: solo Jose Miguel despliega, desde `main`.
 
 **Regla de la rúbrica:** *en la demo los tres deben poder explicar el flujo completo; no vale que solo uno "sepa" el proyecto.* Por eso cada PARADA incluye "lo que debes poder explicar" (4.4) y la Fase 7 incluye un ensayo con los tres.
 
@@ -213,7 +213,7 @@ Dato clave: **35 de 100 puntos dependen de OCI** (bloque D + demo en la instanci
 
 **Prohibido en la entrega:** subir `.env` con secretos, subir `node_modules`, entregar solo frontend o solo backend, o un tema distinto al asignado sin avisar al profesor.
 
-**Qué se entrega:** (1) enlace al repo sin `node_modules` ni `.env`; (2) README completo (local + OCI); (3) **IP pública** (o URL) de la instancia; (4) usuarios de prueba, al menos un usuario y un admin, con contraseñas **por canal privado o Moodle, nunca en el repo**; (5) número de proyecto (**2**) y nombres de los 3 integrantes; (6) presentación/demo el día indicado.
+**Qué se entrega:** (1) enlace al repo sin `node_modules` ni `.env`; (2) README completo (local + OCI); (3) **IP pública** (o URL) de la instancia; (4) usuarios de prueba, al menos un usuario y un admin, con contraseñas **por canal privado o Moodle, nunca en el repo**; (5) nombre del proyecto (**Bolsa de empleo ITL / Laguna**) y nombres de los 3 integrantes; (6) presentación/demo el día indicado.
 
 **Guion de demo (máx. 5 min):** 1) abrir la app por la IP/URL de OCI → Inicio; 2) listar y mostrar un filtro; 3) registrarse o entrar como usuario; 4) crear una vacante desde el formulario; 5) intentar eliminar sin ser admin → falla o no se muestra; 6) entrar como admin → eliminar → listado actualizado; 7) evidencia de infraestructura (`pm2 status`, Nginx/Mongo en el servidor).
 
@@ -443,7 +443,7 @@ Cómo probar en develop (paso E): comandos concretos de esta fase.
 
 | Fase | Nombre | Peso aprox. | Responsable | Estado | PR a develop | En main |
 |---|---|---|---|---|---|---|
-| 0 | Gobierno y andamiaje | 5 % | Maik | ⬜ Pendiente | — | ⬜ |
+| 0 | Gobierno y andamiaje | 5 % | Jose Miguel | 🟨 En curso | — | ⬜ |
 | 1 | Backend base y CI | 10 % | Maik | ⬜ Pendiente | — | ⬜ |
 | 2 | Despliegue base en OCI | 10 % | Maik | ⬜ Pendiente | — | ⬜ |
 | 3 | Autenticación y roles | 15 % | Hugo | ⬜ Pendiente | — | ⬜ |
@@ -458,15 +458,15 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 ### 6.2 Tareas por fase
 
 **Fase 0 — Gobierno y andamiaje (Maik)**
-- [ ] F0-01 Ejecutar `grill-me`: visión, campos de Vacante, municipios, estilo visual, estrategia de pruebas, fecha de entrega/demo; registrar en 6.3.
-- [ ] F0-02 Verificar rama actual y estado limpio (solo lectura).
-- [ ] F0-03 Crear `backend/`, `frontend/`, `docs/` y `deploy/` con README mínimo.
-- [ ] F0-04 `.gitignore` raíz (dependencias, `.env`, `dist`, cobertura, logs, archivos de SO/IDE; **no** ignorar los lockfiles).
-- [ ] F0-05 `.gitattributes` (LF), `.editorconfig` y `.nvmrc` (Node LTS acordado).
-- [ ] F0-06 `README.md` raíz con las secciones que exige la rúbrica (instalación local, despliegue en OCI y redeploy, endpoints, usuarios de prueba, quién hizo qué, datos de ejemplo), aún con marcadores "pendiente".
-- [ ] F0-07 `AGENTS.md` con las reglas inviolables (sección 1), el uso de skills (sección 2) y puntero a este plan.
-- [ ] F0-08 `.github/CODEOWNERS` (dueño: Maik) y `.github/pull_request_template.md` (CI verde, sin secretos, tareas marcadas, probado, "qué debo poder explicar").
-- [ ] F0-09 Guiar las acciones manuales (bloques 🔧): `develop`, colaboradores, ajustes de merge, MongoDB local en las tres máquinas, confirmar tema #2 con el profesor.
+- [x] F0-01 Ejecutar `grill-me`: visión, campos de Vacante, municipios, estilo visual, estrategia de pruebas, fecha de entrega/demo; registrar en 6.3.
+- [x] F0-02 Verificar rama actual y estado limpio (solo lectura).
+- [x] F0-03 Crear `backend/`, `frontend/`, `docs/` y `deploy/` con README mínimo.
+- [x] F0-04 `.gitignore` raíz (dependencias, `.env`, `dist`, cobertura, logs, archivos de SO/IDE; **no** ignorar los lockfiles).
+- [x] F0-05 `.gitattributes` (LF), `.editorconfig` y `.nvmrc` (Node LTS acordado).
+- [x] F0-06 `README.md` raíz con las secciones que exige la rúbrica (instalación local, despliegue en OCI y redeploy, endpoints, usuarios de prueba, quién hizo qué, datos de ejemplo), aún con marcadores "pendiente".
+- [x] F0-07 `AGENTS.md` con las reglas inviolables (sección 1), el uso de skills (sección 2) y puntero a este plan.
+- [~] F0-08 `.github/CODEOWNERS` (dueño: Jose Miguel; falta confirmar su usuario exacto de GitHub) y `.github/pull_request_template.md` (CI verde, sin secretos, tareas marcadas, probado, "qué debo poder explicar").
+- [~] F0-09 Guiar las acciones manuales (bloques 🔧): `develop`, colaboradores, ajustes de merge, MongoDB local en las tres máquinas y confirmar el nombre del proyecto con el profesor.
 - [ ] F0-10 Registrar acciones manuales en 6.4, actualizar tablero y emitir PARADA.
 
 **Fase 1 — Backend base y CI (Maik)**
@@ -560,7 +560,7 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 - [ ] F7-06 **Redeploy final** desde `main` y flujo completo **desde la IP pública**: login, listar, filtrar, crear, eliminar como admin y rechazo como usuario.
 - [ ] F7-07 Evidencia de infraestructura para la demo: `pm2 status`, Nginx y `mongod` activos, ping a Mongo.
 - [ ] F7-08 `docs/DEMO.md` con el guion de ≤5 min y **ensayo cronometrado con los tres**; ronda de preguntas de comprensión (`grill-me`): cada integrante explica el flujo completo.
-- [ ] F7-09 **Checklist de entrega**: repo sin `.env` ni `node_modules`; README; IP pública; usuario y admin de prueba por canal privado; número de proyecto (2) y nombres.
+- [ ] F7-09 **Checklist de entrega**: repo sin `.env` ni `node_modules`; README; IP pública; usuario y admin de prueba por canal privado; nombre del proyecto (Bolsa de empleo ITL / Laguna) y nombres.
 - [ ] F7-10 Autoevaluación con la rúbrica de 100 puntos: cumple el mínimo de 70, flujo feliz y app accesible en OCI.
 - [ ] F7-11 Actualizar tablero y emitir PARADA (PR final `develop → main`).
 
@@ -577,28 +577,28 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 
 | # | Decisión | Valor acordado | Fecha | Confirmó |
 |---|---|---|---|---|
-| D1 | Municipios del catálogo | _pendiente_ | | |
-| D2 | Campos de Vacante | _pendiente_ | | |
-| D3 | Quién puede publicar | _pendiente (propuesta: cualquier usuario registrado)_ | | |
-| D4 | Estilo visual / paleta | _pendiente_ | | |
-| D5 | Expiración del token | _pendiente_ | | |
-| D6 | MongoDB en desarrollo: instalación nativa o Docker (por persona) | _pendiente_ | | |
-| D7 | Validación en el cliente: propia o con Zod; alcance de pruebas | _pendiente_ | | |
+| D1 | Municipios del catálogo | Torreón, Gómez Palacio, Lerdo, Matamoros, Francisco I. Madero y San Pedro | 2026-12-11 | Jose Miguel |
+| D2 | Campos de Vacante | Título, empresa, descripción, modalidad, municipio, salario opcional, requisitos opcionales, contacto/forma de postular, activa y autor del token | 2026-12-11 | Jose Miguel |
+| D3 | Quién puede publicar | Cualquier usuario registrado; PUT para autor/admin; DELETE sólo admin | 2026-12-11 | Jose Miguel |
+| D4 | Estilo visual / paleta | Identidad institucional moderna ITL/Laguna, textos en español; paleta exacta en Fase 5; evitar exceso de tarjetas y contenedores | 2026-12-11 | Jose Miguel |
+| D5 | Expiración del token | 1 día | 2026-12-11 | Jose Miguel |
+| D6 | MongoDB en desarrollo: instalación nativa o Docker (por persona) | Instalación nativa; no Docker | 2026-12-11 | Jose Miguel |
+| D7 | Validación en el cliente: propia o con Zod; alcance de pruebas | Zod en backend y frontend; Vitest + Supertest + mongodb-memory-server; frontend sin suite obligatoria inicialmente | 2026-12-11 | Jose Miguel |
 | D8 | Forma de la instancia OCI (SO, arquitectura, CPU con AVX, RAM, disco, swap) | _pendiente_ | | |
 | D9 | Cómo se publica: `git clone`/`git pull` en el servidor (propuesto por la rúbrica) y si Webmin se usa o no | _pendiente_ | | |
 | D10 | Dónde se compila el frontend (servidor o fuera) | _pendiente_ | | |
 | D11 | Subdominio asignado por el profesor | _pendiente_ | | |
-| D12 | Fecha de entrega y fecha/hora de la demo | _pendiente_ | | |
+| D12 | Fecha de entrega y fecha/hora de la demo | Martes 15 de diciembre de 2026 a las 19:00; entrega y demo | 2026-12-11 | Jose Miguel |
 
 ### 6.4 Acciones manuales pendientes
 
 | # | Acción | Fase | Responsable | Estado |
 |---|---|---|---|---|
-| M1 | Crear rama `develop` desde `main` | 0 | Maik | ⬜ |
-| M2 | Invitar a Bryan y Hugo como colaboradores | 0 | Maik | ⬜ |
+| M1 | Crear rama `develop` desde `main` | 0 | Jose Miguel | ⬜ |
+| M2 | Invitar a Bryan y Juan Hugo como colaboradores | 0 | Jose Miguel | 🟨 Invitaciones enviadas; falta confirmar aceptación |
 | M3 | Ajustes de merge (solo merge commit, sin auto-borrado de ramas) | 0 | Maik | ⬜ |
-| M4 | MongoDB local instalado y verificado (`ok: 1`) en las 3 máquinas | 0 | Maik, Hugo, Bryan | ⬜ |
-| M5 | Confirmar con el profesor el tema #2 y registrar nombres | 0 | Maik | ⬜ |
+| M4 | MongoDB local instalado y verificado (`ok: 1`) en las 3 máquinas | 0 | Jose Miguel, Juan Hugo, Bryan | 🟨 Verificado en este equipo; faltan Juan Hugo y Bryan |
+| M5 | Confirmar con el profesor el nombre del proyecto y registrar nombres | 0 | Jose Miguel | ⬜ |
 | M6 | Protecciones de rama con check `backend` | 1 | Maik | ⬜ |
 | M7 | Reglas de red de Oracle: TCP 22 y 80 (no abrir 27017 ni 10000) | 2 | Maik | ⬜ |
 | M8 | Conocer la instancia (SO, arquitectura, AVX, RAM, swap) | 2 | Maik | ⬜ |

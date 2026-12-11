@@ -1,6 +1,6 @@
 # AGENTS.md — Bolsa de empleo ITL / Laguna
 
-Proyecto académico (tema #2): app MERN con API CRUD de Vacante, JWT con roles `usuario`/`admin`, MongoDB local y despliegue en OCI. Lo lee el modelo ejecutor de OpenCode al iniciar cada fase.
+Proyecto académico **Bolsa de empleo ITL / Laguna**: app MERN con API CRUD de Vacante, JWT con roles `usuario`/`admin`, MongoDB local y despliegue en OCI. Lo lee el modelo ejecutor de OpenCode al iniciar cada fase.
 
 ## Fuente de verdad
 
@@ -14,7 +14,7 @@ Proyecto académico (tema #2): app MERN con API CRUD de Vacante, JWT con roles `
 - Aún no existen `backend/`, `frontend/`, `.github/` ni `deploy/`. No inventes scripts ni comandos: cuando aparezcan, verifica los scripts reales en cada `package.json`.
 - Comandos objetivo (plan §5): backend `npm ci && npm run lint && npm test`; frontend `npm ci && npm run lint && npm run build`; datos de ejemplo `npm run seed`.
 - Ramas de trabajo: `features/<usuario>` (hoy `features/maik`).
-- Trabajo **lineal, una fase por sesión**. Responsables: Maik (0, 1, 2, 7), Hugo (3, 4), Bryan (5, 6).
+- Trabajo **lineal, una fase por sesión**. Responsables: Jose Miguel (0, 1, 2, 7), Juan Hugo (3, 4), Bryan (5, 6).
 
 ## Reglas inviolables
 
