@@ -7,11 +7,11 @@ Proyecto académico **Bolsa de empleo ITL / Laguna**: app MERN con API CRUD de V
 - `Plan_Implementacion_Proyecto.md` es el plan maestro en la raíz: contexto, fases, tareas y criterios de aceptación. Léelo completo antes de trabajar.
 - Sólo se edita su **sección 6 (6.1–6.6)**; el resto cambia únicamente con autorización de Maik (dueño del repo).
 - Si el plan y la rúbrica de la materia difieren, gana la rúbrica.
-- El `README.md` raíz es todavía sólo un título; no esperes instrucciones de instalación ahí.
+- El `README.md` raíz contiene la documentación inicial; las instrucciones completas de instalación se agregarán en las fases correspondientes.
 
 ## Estado actual (Fase 0)
 
-- Aún no existen `backend/`, `frontend/`, `.github/` ni `deploy/`. No inventes scripts ni comandos: cuando aparezcan, verifica los scripts reales en cada `package.json`.
+- Ya existen los directorios de andamiaje `backend/`, `frontend/`, `.github/` y `deploy/`, pero todavía no hay `package.json` ni aplicación ejecutable. No inventes scripts ni comandos: cuando aparezcan, verifica los scripts reales en cada `package.json`.
 - Comandos objetivo (plan §5): backend `npm ci && npm run lint && npm test`; frontend `npm ci && npm run lint && npm run build`; datos de ejemplo `npm run seed`.
 - Ramas de trabajo: `features/<usuario>` (hoy `features/maik`).
 - Trabajo **lineal, una fase por sesión**. Responsables: Jose Miguel (0, 1, 2, 7), Juan Hugo (3, 4), Bryan (5, 6).
