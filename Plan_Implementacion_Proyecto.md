@@ -443,8 +443,8 @@ Cómo probar en develop (paso E): comandos concretos de esta fase.
 
 | Fase | Nombre | Peso aprox. | Responsable | Estado | PR a develop | En main |
 |---|---|---|---|---|---|---|
-| 0 | Gobierno y andamiaje | 5 % | Jose Miguel | 🟨 En curso | — | ⬜ |
-| 1 | Backend base y CI | 10 % | Maik | ⬜ Pendiente | — | ⬜ |
+| 0 | Gobierno y andamiaje | 5 % | Jose Miguel | ✅ Cerrada; manual pendiente | — | ⬜ |
+| 1 | Backend base y CI | 10 % | Jose Miguel | 🟨 En curso | — | ⬜ |
 | 2 | Despliegue base en OCI | 10 % | Maik | ⬜ Pendiente | — | ⬜ |
 | 3 | Autenticación y roles | 15 % | Hugo | ⬜ Pendiente | — | ⬜ |
 | 4 | CRUD de Vacantes | 15 % | Hugo | ⬜ Pendiente | — | ⬜ |
@@ -465,23 +465,23 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 - [x] F0-05 `.gitattributes` (LF), `.editorconfig` y `.nvmrc` (Node LTS acordado).
 - [x] F0-06 `README.md` raíz con las secciones que exige la rúbrica (instalación local, despliegue en OCI y redeploy, endpoints, usuarios de prueba, quién hizo qué, datos de ejemplo), aún con marcadores "pendiente".
 - [x] F0-07 `AGENTS.md` con las reglas inviolables (sección 1), el uso de skills (sección 2) y puntero a este plan.
-- [~] F0-08 `.github/CODEOWNERS` (dueño: Jose Miguel; falta confirmar su usuario exacto de GitHub) y `.github/pull_request_template.md` (CI verde, sin secretos, tareas marcadas, probado, "qué debo poder explicar").
+- [x] F0-08 `.github/CODEOWNERS` (dueño: `@Patatapou`) y `.github/pull_request_template.md` (CI verde, sin secretos, tareas marcadas, probado, "qué debo poder explicar").
 - [~] F0-09 Guiar las acciones manuales (bloques 🔧): `develop`, colaboradores, ajustes de merge, MongoDB local en las tres máquinas y confirmar el nombre del proyecto con el profesor.
-- [ ] F0-10 Registrar acciones manuales en 6.4, actualizar tablero y emitir PARADA.
+- [x] F0-10 Registrar acciones manuales en 6.4, actualizar tablero y emitir PARADA; se cierra administrativamente por instrucción de Jose Miguel, con M2 y M4 aún pendientes.
 
 **Fase 1 — Backend base y CI (Maik)**
-- [ ] F1-01 Inicializar `backend/` (ESM, scripts `dev`, `start`, `test`, `lint`, campo `engines`) con la estructura `src/` de la rúbrica (app, server, config, routes, controllers, models, middleware, utils) y dependencias justificadas.
-- [ ] F1-02 Módulo de configuración único con variables validadas (entorno, puerto, URI de Mongo, secreto JWT ≥ 32 caracteres, expiración, origen del frontend, `trust proxy`); fallar rápido si faltan.
-- [ ] F1-03 `backend/.env.example` con la URI local `mongodb://127.0.0.1:27017/<nombre_bd>` y explicación de cada variable.
-- [ ] F1-04 Separar `app` y `server`; conexión a MongoDB local con manejo de errores y cierre limpio.
-- [ ] F1-05 Middlewares globales: JSON con límite, **logger**, helmet, **CORS para el origen del frontend** (no abierto a todos), rate limit configurable y `trust proxy` configurable (sin él, tras Nginx todos los clientes parecerían la misma IP).
-- [ ] F1-06 **404 de rutas** y **manejador de errores** centralizado: validación → 400, no encontrado → 404, resto → 500 sin stack en producción; formato `{ message }`.
-- [ ] F1-07 `GET /api/health` (incluye estado de la conexión a Mongo).
-- [ ] F1-08 ESLint y Prettier.
-- [ ] F1-09 Pruebas (runner + Supertest + BD en memoria) con tests de humo: health y 404 JSON.
-- [ ] F1-10 `.github/workflows/ci.yml`: en PRs a `develop`/`main` y push a esas ramas; job `backend` (instalación limpia, lint, tests) con variables de prueba no sensibles.
+- [x] F1-01 Inicializar `backend/` (ESM, scripts `dev`, `start`, `test`, `lint`, campo `engines`) con la estructura `src/` de la rúbrica (app, server, config, routes, controllers, models, middleware, utils) y dependencias justificadas.
+- [x] F1-02 Módulo de configuración único con variables validadas (entorno, puerto, URI de Mongo, secreto JWT ≥ 32 caracteres, expiración, origen del frontend, `trust proxy`); fallar rápido si faltan.
+- [x] F1-03 `backend/.env.example` con la URI local `mongodb://127.0.0.1:27017/bolsa_empleo_itl` y explicación de cada variable.
+- [x] F1-04 Separar `app` y `server`; conexión a MongoDB local con manejo de errores y cierre limpio.
+- [x] F1-05 Middlewares globales: JSON con límite, **logger**, helmet, **CORS para el origen del frontend** (no abierto a todos), rate limit configurable y `trust proxy` configurable (sin él, tras Nginx todos los clientes parecerían la misma IP).
+- [x] F1-06 **404 de rutas** y **manejador de errores** centralizado: validación → 400, no encontrado → 404, resto → 500 sin stack en producción; formato `{ message }`.
+- [x] F1-07 `GET /api/health` (incluye estado de la conexión a Mongo).
+- [x] F1-08 ESLint y Prettier.
+- [x] F1-09 Pruebas (runner + Supertest + BD en memoria) con tests de humo: health y 404 JSON.
+- [~] F1-10 `.github/workflows/ci.yml`: workflow creado para PRs a `develop`/`main` y push a esas ramas; falta ejecutarlo en GitHub para verificar el job `backend`.
 - [ ] F1-11 Acción manual: protecciones de rama con el check del backend (bloque 🔧, tras el primer run de CI).
-- [ ] F1-12 README del backend (cómo correrlo), tablero y PARADA.
+- [x] F1-12 README del backend (cómo correrlo), tablero y PARADA.
 
 **Fase 2 — Despliegue base en OCI (Maik)**
 - [ ] F2-01 `grill-me` sobre despliegue: forma de la instancia, subdominio, método de *redeploy*, dónde se compila el frontend; registrar en 6.3.
@@ -594,11 +594,11 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 
 | # | Acción | Fase | Responsable | Estado |
 |---|---|---|---|---|
-| M1 | Crear rama `develop` desde `main` | 0 | Jose Miguel | ⬜ |
-| M2 | Invitar a Bryan y Juan Hugo como colaboradores | 0 | Jose Miguel | 🟨 Invitaciones enviadas; falta confirmar aceptación |
+| M1 | Crear rama `develop` desde `main` | 0 | Jose Miguel | ✅ |
+| M2 | Invitar a Bryan y Juan Hugo como colaboradores | 0 | Jose Miguel | 🟨 Invitaciones enviadas; aceptación pendiente |
 | M3 | Ajustes de merge (solo merge commit, sin auto-borrado de ramas) | 0 | Maik | ⬜ |
-| M4 | MongoDB local instalado y verificado (`ok: 1`) en las 3 máquinas | 0 | Jose Miguel, Juan Hugo, Bryan | 🟨 Verificado en este equipo; faltan Juan Hugo y Bryan |
-| M5 | Confirmar con el profesor el nombre del proyecto y registrar nombres | 0 | Jose Miguel | ⬜ |
+| M4 | MongoDB local instalado y verificado (`ok: 1`) en las 3 máquinas | 0 | Jose Miguel, Juan Hugo, Bryan | 🟨 Jose Miguel verificado; faltan Juan Hugo y Bryan |
+| M5 | Confirmar con el profesor el nombre del proyecto y registrar nombres | 0 | Jose Miguel | ✅ |
 | M6 | Protecciones de rama con check `backend` | 1 | Maik | ⬜ |
 | M7 | Reglas de red de Oracle: TCP 22 y 80 (no abrir 27017 ni 10000) | 2 | Maik | ⬜ |
 | M8 | Conocer la instancia (SO, arquitectura, AVX, RAM, swap) | 2 | Maik | ⬜ |

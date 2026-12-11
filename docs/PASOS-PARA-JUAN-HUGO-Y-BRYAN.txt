@@ -1,0 +1,140 @@
+PASOS DE INCORPORACION AL PROYECTO
+Bolsa de empleo ITL / Laguna
+
+Integrantes:
+- Jose Miguel Esparza Mota — Jose Miguel / Patatapou
+- Juan Hugo Ponce Gonzalez — backend
+- Bryan Hernandez Saldivar — frontend
+
+============================================================
+1. ACEPTAR LA INVITACION DE GITHUB
+============================================================
+
+1. Inicia sesión en GitHub con tu cuenta personal.
+2. Revisa las notificaciones y el correo asociado a GitHub.
+3. Busca la invitación al repositorio:
+
+   https://github.com/Patatapou/Bolsa-de-empleo-ITL-Laguna
+
+4. Pulsa "Accept invitation".
+5. Abre el repositorio y confirma que puedes verlo.
+6. Comunica a Jose Miguel que la invitación fue aceptada.
+
+Usuarios registrados:
+- Bryan: bryan171005
+- Juan Hugo: Juan Hugo Ponce Gonzalez
+
+============================================================
+2. PREPARAR EL EQUIPO
+============================================================
+
+Instala:
+- Git
+- Node.js 26 LTS
+- MongoDB Community Server
+- mongosh
+
+No usar Docker para MongoDB en este proyecto.
+
+Comprueba Node y npm:
+
+node --version
+npm --version
+
+La versión de Node debe ser 26.x.
+
+============================================================
+3. COMPROBAR MONGODB EN WINDOWS
+============================================================
+
+Abre PowerShell y ejecuta:
+
+Get-Service MongoDB
+
+Si el servicio está detenido:
+
+Start-Service MongoDB
+
+Configúralo para iniciar automáticamente:
+
+Set-Service MongoDB -StartupType Automatic
+
+Prueba la conexión:
+
+mongosh --eval "db.runCommand({ ping: 1 })"
+
+El resultado debe incluir:
+
+ok: 1
+
+No compartas contraseñas ni archivos .env en el repositorio.
+
+============================================================
+4. CLONAR Y PREPARAR EL REPOSITORIO
+============================================================
+
+Después de aceptar la invitación:
+
+git clone https://github.com/Patatapou/Bolsa-de-empleo-ITL-Laguna.git
+cd Bolsa-de-empleo-ITL-Laguna
+
+Comprueba el estado:
+
+git status
+
+La rama de trabajo del equipo es:
+
+features/<usuario>
+
+No trabajes directamente en main ni develop.
+
+Cuando Jose Miguel te indique que inicia tu fase, sincroniza así:
+
+git fetch origin
+git checkout develop
+git pull origin develop
+git checkout features/<usuario>
+git merge develop
+git branch --show-current
+git status
+
+La rama debe mostrar tu rama features y el estado debe estar limpio.
+
+============================================================
+5. REGLAS IMPORTANTES
+============================================================
+
+- No subas archivos .env.
+- No subas node_modules.
+- No subas contraseñas, tokens ni cadenas de conexión.
+- No hagas push directo a main o develop.
+- No uses squash merge ni rebase and merge.
+- Cada fase se trabaja en la rama asignada.
+- Antes de guardar cambios, revisa git status y git diff.
+- Si algo no está claro, consulta a Jose Miguel antes de implementarlo.
+
+============================================================
+6. INFORMACION QUE DEBEN ENVIAR A JOSE MIGUEL
+============================================================
+
+Cuando terminen la preparación, envíen:
+
+Nombre:
+Usuario de GitHub:
+Sistema operativo:
+Node:
+MongoDB:
+Resultado de mongosh:
+Invitación aceptada: sí/no
+Repositorio clonado: sí/no
+
+Ejemplo:
+
+Nombre: Bryan Hernandez Saldivar
+Usuario de GitHub: bryan171005
+Sistema operativo: Windows
+Node: v26.x
+MongoDB: instalado y activo
+Resultado de mongosh: ok: 1
+Invitación aceptada: sí
+Repositorio clonado: sí
