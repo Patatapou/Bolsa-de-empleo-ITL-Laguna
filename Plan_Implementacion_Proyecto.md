@@ -493,7 +493,7 @@ Cómo probar en develop (paso E): comandos concretos de esta fase.
 | 0    | Gobierno y andamiaje            | 5 %         | Jose Miguel   | 🟩 En main | ✅           | ✅      |
 | 1    | Backend base y CI               | 10 %        | Jose Miguel   | 🟩 En main | ✅           | ✅      |
 | 2    | Despliegue base en OCI          | 10 %         | Jose Miguel   | 🟨 En curso | —           | ⬜      |
-| 3    | Autenticación y roles          | 15 %        | Hugo          | ⬜ Pendiente | —           | ⬜      |
+| 3    | Autenticación y roles          | 15 %        | Hugo          | 🟨 En curso (código listo; pendiente PR) | —           | ⬜      |
 | 4    | CRUD de Vacantes                | 15 %        | Hugo          | ⬜ Pendiente | —           | ⬜      |
 | 5    | Frontend base y sesión         | 10 %        | Bryan         | ⬜ Pendiente | —           | ⬜      |
 | 6    | Frontend de vacantes            | 15 %        | Bryan         | ⬜ Pendiente | —           | ⬜      |
@@ -546,18 +546,17 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 - [x] F2-08 Actualizar README (sección OCI), tablero y documentación base.
 
 **Fase 3 — Autenticación y roles (Hugo)**
-
-- [ ] F3-01 Modelo Usuario: correo único en minúsculas, contraseña no seleccionable por defecto, rol `usuario`/`admin`, timestamps.
-- [ ] F3-02 Hash con bcrypt (costo 12) solo cuando la contraseña cambia; método para comparar.
-- [ ] F3-03 Esquemas de validación de registro y login (correo válido, contraseña mínima de 8, nombre acotado).
-- [ ] F3-04 `POST /auth/register`: rol forzado a `usuario`, correo duplicado con mensaje claro, devuelve token y usuario sin contraseña.
-- [ ] F3-05 `POST /auth/login`: mensaje genérico ante fallo, devuelve token y usuario.
-- [ ] F3-06 Middleware `auth` (token Bearer, verificación, carga del usuario, 401 uniforme) y `GET /auth/me`.
-- [ ] F3-07 Middleware de roles reutilizable (`permitirRoles`) con 403.
-- [ ] F3-08 Rate limit estricto para login y registro (configurable por entorno).
-- [ ] F3-09 Tests: registro, duplicado, validaciones, login correcto/incorrecto, `/me` con y sin token, token inválido/expirado, el rol no se eleva por registro, ninguna respuesta contiene la contraseña.
-- [ ] F3-10 Documentar auth en `docs/API.md`.
-- [ ] F3-11 Actualizar `.env.example`, tablero y PARADA.
+- [x] F3-01 Modelo Usuario: correo único en minúsculas, contraseña no seleccionable por defecto, rol `usuario`/`admin`, timestamps.
+- [x] F3-02 Hash con bcrypt (costo 12) solo cuando la contraseña cambia; método para comparar.
+- [x] F3-03 Esquemas de validación de registro y login (correo válido, contraseña mínima de 8, nombre acotado).
+- [x] F3-04 `POST /auth/register`: rol forzado a `usuario`, correo duplicado con mensaje claro, devuelve token y usuario sin contraseña.
+- [x] F3-05 `POST /auth/login`: mensaje genérico ante fallo, devuelve token y usuario.
+- [x] F3-06 Middleware `auth` (token Bearer, verificación, carga del usuario, 401 uniforme) y `GET /auth/me`.
+- [x] F3-07 Middleware de roles reutilizable (`permitirRoles`) con 403.
+- [x] F3-08 Rate limit estricto para login y registro (configurable por entorno).
+- [x] F3-09 Tests: registro, duplicado, validaciones, login correcto/incorrecto, `/me` con y sin token, token inválido/expirado, el rol no se eleva por registro, ninguna respuesta contiene la contraseña.
+- [x] F3-10 Documentar auth en `docs/API.md`.
+- [x] F3-11 Actualizar `.env.example`, tablero y PARADA.
 
 **Fase 4 — CRUD de Vacantes (Hugo)**
 
@@ -648,6 +647,9 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 | D10 | Dónde se compila el frontend (servidor o fuera) | Localmente; se transfiere `frontend/dist` por SFTP para evitar consumir la RAM limitada de OCI | 2026-12-11 | Jose Miguel |
 | D11 | Subdominio asignado por el profesor | Pendiente; mientras tanto se usará la IP pública | 2026-12-11 | Jose Miguel |
 | D12 | Fecha de entrega y fecha/hora de la demo                                                                        | Martes 15 de diciembre de 2026 a las 19:00; entrega y demo                                                                                          | 2026-12-11 | Jose Miguel |
+| D13 | Formato de respuestas de auth | `{ token, usuario }` en register/login y `{ usuario }` en `/auth/me`, con claves en español; id como string | 2026-12-12 | Juan Hugo |
+| D14 | Rate limit de auth | 10 intentos / 15 min, configurable con `AUTH_RATE_LIMIT_WINDOW_MS` y `AUTH_RATE_LIMIT_MAX` | 2026-12-12 | Juan Hugo |
+| D15 | Librerías de auth | `bcrypt@6.0.0` (costo 12, binario nativo verificado en Node 26) y `jsonwebtoken@9.0.3`; sin fallback a bcryptjs | 2026-12-12 | Juan Hugo |
 
 ### 6.4 Acciones manuales pendientes
 
@@ -677,6 +679,7 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 | ---- | ----------- | --------------- | ------------ | --------- | ----- |
 | 0 | Jose Miguel | 2026-12-11 | Integrada en develop | Integrada en main | Andamiaje completado; colaboradores y MongoDB local verificados. |
 | 1 | Jose Miguel | 2026-12-11 | Integrada en develop | Integrada en main | Backend base, CI, lint, pruebas, health check y protección de ramas completados. |
+| 3 | Juan Hugo | 2026-12-12 | — pendiente | — pendiente | Modelo Usuario, bcrypt costo 12, JWT 1 día, `/auth/me`, `permitirRoles`, rate limit de auth y `docs/API.md`. Verificado: lint limpio, formato Prettier y 20 tests en verde (2 de base + 18 de auth). Verificado también con Mongo local real (base temporal `bolsa_empleo_itl_smoke_auth`): health `connected`, registro 201, login 200, `/me` 200 y login incorrecto 401. Falta que Juan Hugo haga commit/PR y que Maik redespliegue (M14). |
 
 ### 6.6 Riesgos y criterio de recorte
 
