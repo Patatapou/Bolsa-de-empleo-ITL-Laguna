@@ -1,0 +1,22 @@
+{
+  "name": "bolsa-empleo-oci",
+  "host": "<IP_PUBLICA>",
+  "protocol": "sftp",
+  "port": 22,
+  "username": "<USUARIO_SSH>",
+  "privateKeyPath": "<RUTA_LOCAL_A_LA_LLAVE>",
+  "passphrase": true,
+  "remotePath": "/var/www/bolsa-empleo-itl",
+  "uploadOnSave": false,
+  "ignore": [
+    ".git/**",
+    ".env",
+    "**/.env",
+    "node_modules/**",
+    "**/node_modules/**",
+    "coverage/**",
+    "frontend/src/**",
+    "frontend/public/**",
+    "backend/tests/**"
+  ]
+}
