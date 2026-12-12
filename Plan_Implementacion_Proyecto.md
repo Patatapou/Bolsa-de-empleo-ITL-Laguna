@@ -490,9 +490,9 @@ Cómo probar en develop (paso E): comandos concretos de esta fase.
 
 | Fase | Nombre                          | Peso aprox. | Responsable   | Estado       | PR a develop | En main |
 | ---- | ------------------------------- | ----------- | ------------- | ------------ | ------------ | ------- |
-| 0    | Gobierno y andamiaje            | 5 %         | Jose Miguel   | 🟦 En develop; M2/M4 pendientes | ✅           | ⬜      |
-| 1    | Backend base y CI               | 10 %        | Jose Miguel   | 🟦 En develop | ✅           | ⬜      |
-| 2    | Despliegue base en OCI          | 10 %        | Maik          | ⬜ Pendiente | —           | ⬜      |
+| 0    | Gobierno y andamiaje            | 5 %         | Jose Miguel   | 🟩 En main | ✅           | ✅      |
+| 1    | Backend base y CI               | 10 %        | Jose Miguel   | 🟩 En main | ✅           | ✅      |
+| 2    | Despliegue base en OCI          | 10 %         | Jose Miguel   | 🟨 En curso | —           | ⬜      |
 | 3    | Autenticación y roles          | 15 %        | Hugo          | ⬜ Pendiente | —           | ⬜      |
 | 4    | CRUD de Vacantes                | 15 %        | Hugo          | ⬜ Pendiente | —           | ⬜      |
 | 5    | Frontend base y sesión         | 10 %        | Bryan         | ⬜ Pendiente | —           | ⬜      |
@@ -515,7 +515,7 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 - [x] F0-07 `AGENTS.md` con las reglas inviolables (sección 1), el uso de skills (sección 2) y puntero a este plan.
 - [x] F0-08 `.github/CODEOWNERS` (dueño: `@Patatapou`) y `.github/pull_request_template.md` (CI verde, sin secretos, tareas marcadas, probado, "qué debo poder explicar").
 
-- [~] F0-09 Guiar las acciones manuales (bloques 🔧): `develop`, colaboradores, ajustes de merge, MongoDB local en las tres máquinas y confirmar el nombre del proyecto con el profesor. Bryan aceptó; Juan Hugo y MongoDB de ambos compañeros siguen pendientes.
+- [x] F0-09 Guiar las acciones manuales (bloques 🔧): `develop`, colaboradores, ajustes de merge, MongoDB local en las tres máquinas y confirmar el nombre del proyecto con el profesor. Bryan y Juan Hugo aceptaron; MongoDB verificado en los tres equipos.
 
 - [x] F0-10 Registrar acciones manuales en 6.4, actualizar tablero y emitir PARADA; cierre administrativo realizado y pendientes externos conservados.
 
@@ -536,14 +536,14 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 
 **Fase 2 — Despliegue base en OCI (Maik)**
 
-- [ ] F2-01 `grill-me` sobre despliegue: forma de la instancia, subdominio, método de *redeploy*, dónde se compila el frontend; registrar en 6.3.
-- [ ] F2-02 Configuración de producción en el repo: script `start`, variables de producción documentadas en `.env.example`, `trust proxy`, origen permitido por CORS, el frontend apunta al API por ruta relativa (mismo origen).
-- [ ] F2-03 Plantillas en `deploy/`: configuración de PM2 y de Nginx (servir `dist`, *fallback* SPA, proxy `/api`), sin secretos y con marcadores.
-- [ ] F2-04 `docs/DESPLIEGUE.md`: primera instalación paso a paso con comandos exactos para Rocky Linux (firewalld, SELinux, Node, Nginx, PM2, MongoDB, ruta legible por Nginx).
-- [ ] F2-05 Procedimiento de **redeploy** (compilar frontend localmente, sincronizar por SFTP, instalar dependencias de producción en OCI, reiniciar PM2) con respaldo y reversa; incluir el túnel SSH como alternativa si el puerto 80 falla.
-- [ ] F2-06 Guiar las acciones manuales M7–M13 con bloques 🔧 y registrar resultados en 6.4.
-- [ ] F2-07 Verificar: `pm2 status`, `mongod` y Nginx activos, `/api/health` por IP pública, y que todo sobrevive a un reinicio del servidor.
-- [ ] F2-08 Actualizar README (sección OCI), tablero y PARADA.
+- [x] F2-01 `grill-me` sobre despliegue: forma de la instancia, subdominio, método de *redeploy*, dónde se compila el frontend; registrado en 6.3.
+- [~] F2-02 Configuración de producción en el repo: script `start`, variables de producción documentadas en `.env.example`, `trust proxy` y origen permitido por CORS listos; queda pendiente integrar el frontend con API relativa.
+- [x] F2-03 Plantillas en `deploy/`: configuración de PM2 y de Nginx (servir `dist`, *fallback* SPA, proxy `/api`), sin secretos y con marcadores.
+- [x] F2-04 `docs/DESPLIEGUE.md`: primera instalación paso a paso para Rocky Linux con firewalld, SELinux, Node, Nginx, PM2, MongoDB y ruta legible por Nginx.
+- [x] F2-05 Procedimiento de **redeploy** (compilar frontend localmente, sincronizar por SFTP, instalar dependencias de producción en OCI, reiniciar PM2) con respaldo y reversa; incluye el túnel SSH como alternativa si el puerto 80 falla.
+- [x] F2-06 Guiar las acciones manuales M7–M13 con bloques 🔧 y registrar resultados en 6.4.
+- [x] F2-07 Verificar: `pm2 status`, `mongod` y Nginx activos, `/api/health` por IP pública y supervivencia tras reinicio del servidor.
+- [x] F2-08 Actualizar README (sección OCI), tablero y documentación base.
 
 **Fase 3 — Autenticación y roles (Hugo)**
 
@@ -654,18 +654,18 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 | #   | Acción                                                                         | Fase | Responsable                   | Estado                                              |
 | --- | ------------------------------------------------------------------------------- | ---- | ----------------------------- | --------------------------------------------------- |
 | M1  | Crear rama `develop` desde `main`                                           | 0    | Jose Miguel                   | ✅                                                  |
-| M2  | Invitar a Bryan y Juan Hugo como colaboradores | 0 | Jose Miguel | 🟨 Bryan aceptó; Juan Hugo pendiente |
+| M2  | Invitar a Bryan y Juan Hugo como colaboradores | 0 | Jose Miguel | ✅ |
 | M3  | Ajustes de merge (solo merge commit, sin auto-borrado de ramas) | 0 | Jose Miguel | ✅ |
-| M4  | MongoDB local instalado y verificado (`ok: 1`) en las 3 máquinas             | 0    | Jose Miguel, Juan Hugo, Bryan | 🟨 Jose Miguel verificado; faltan Juan Hugo y Bryan |
+| M4  | MongoDB local instalado y verificado (`ok: 1`) en las 3 máquinas             | 0    | Jose Miguel, Juan Hugo, Bryan | ✅ |
 | M5  | Confirmar con el profesor el nombre del proyecto y registrar nombres            | 0    | Jose Miguel                   | ✅                                                  |
 | M6  | Protecciones de rama con check `backend` | 1 | Jose Miguel | ✅ |
-| M7  | Reglas de red de Oracle: TCP 22 y 80 (no abrir 27017 ni 10000)                  | 2    | Maik                          | ⬜                                                  |
+| M7  | Reglas de red de Oracle: TCP 22 y 80 (no abrir 27017 ni 10000) | 2 | Jose Miguel | ✅ |
 | M8  | Conocer la instancia (SO, arquitectura, AVX, RAM, swap) | 2 | Jose Miguel | ✅ |
-| M9  | Instalar Git, Node LTS, Nginx, PM2 y MongoDB; `firewalld` abierto a HTTP      | 2    | Maik                          | ⬜                                                  |
-| M10 | Usuario no root, ruta legible por Nginx y SELinux configurado                   | 2    | Maik                          | ⬜                                                  |
-| M11 | Transferir el proyecto por SFTP y crear `.env` de producción en el servidor | 2 | Jose Miguel | ⬜ |
-| M12 | PM2 con arranque automático y Nginx con proxy `/api`                         | 2    | Maik                          | ⬜                                                  |
-| M13 | Probar por IP pública (y documentar túnel SSH de respaldo)                    | 2    | Maik                          | ⬜                                                  |
+| M9  | Instalar Git, Node LTS, Nginx, PM2 y MongoDB; `firewalld` abierto a HTTP | 2 | Jose Miguel | ✅ |
+| M10 | Usuario no root, ruta legible por Nginx y SELinux configurado | 2 | Jose Miguel | ✅ |
+| M11 | Transferir el proyecto por SFTP y crear `.env` de producción en el servidor | 2 | Jose Miguel | ✅ |
+| M12 | PM2 con arranque automático y Nginx con proxy `/api` | 2 | Jose Miguel | ✅ |
+| M13 | Probar por IP pública (y documentar túnel SSH de respaldo) | 2 | Jose Miguel | ✅ |
 | M14 | Redeploy tras cada fase que llega a `main`                                    | 3–7 | Maik                          | ⬜                                                  |
 | M15 | Agregar check `frontend` a las protecciones                                   | 5    | Maik                          | ⬜                                                  |
 | M16 | Ensayo de demo con los tres y entrega (IP, usuarios por canal privado, nombres) | 7    | Maik + equipo                 | ⬜                                                  |
@@ -675,8 +675,8 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 
 | Fase | Responsable | Fecha de cierre | PR a develop | PR a main | Notas |
 | ---- | ----------- | --------------- | ------------ | --------- | ----- |
-| 0 | Jose Miguel | 2026-12-11 | Integrada en develop | Pendiente | Andamiaje completado; Bryan aceptó, Juan Hugo y MongoDB de ambos compañeros siguen pendientes. |
-| 1 | Jose Miguel | 2026-12-11 | Integrada en develop | Pendiente | Backend base, CI, lint, pruebas, health check y protección de ramas completados. |
+| 0 | Jose Miguel | 2026-12-11 | Integrada en develop | Integrada en main | Andamiaje completado; colaboradores y MongoDB local verificados. |
+| 1 | Jose Miguel | 2026-12-11 | Integrada en develop | Integrada en main | Backend base, CI, lint, pruebas, health check y protección de ramas completados. |
 
 ### 6.6 Riesgos y criterio de recorte
 
@@ -697,6 +697,8 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 | Diferencias de finales de línea entre equipos                       | `.gitattributes` y `.editorconfig` desde Fase 0                                                                                                                                                                                                                             |
 | El agente "se pasa" del alcance                                      | Reglas 1.6 y 1.7, `grill-me` y revisión de `git diff` por el humano antes de cada commit                                                                                                                                                                                   |
 | Webmin expuesto a internet                                           | No abrir 10000; restringir por IP o túnel SSH; la rúbrica no lo requiere                                                                                                                                                                                                      |
+
+
 
 
 
