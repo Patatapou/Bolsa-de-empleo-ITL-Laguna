@@ -69,4 +69,41 @@ export async function obtenerSesion() {
   return data.usuario;
 }
 
+export async function obtenerCatalogos({ signal } = {}) {
+  const { data } = await cliente.get('/catalogos', { signal });
+  return data;
+}
+
+export async function listarVacantes({
+  modalidad,
+  municipio,
+  q,
+  page = 1,
+  limit = 10,
+  signal,
+} = {}) {
+  const parametros = { page, limit };
+
+  if (modalidad) parametros.modalidad = modalidad;
+  if (municipio) parametros.municipio = municipio;
+  if (q) parametros.q = q;
+
+  const { data } = await cliente.get('/vacantes', { params: parametros, signal });
+  return data;
+}
+
+export async function obtenerVacante(id, { signal } = {}) {
+  const { data } = await cliente.get(`/vacantes/${id}`, { signal });
+  return data.vacante;
+}
+
+export async function crearVacante(datos) {
+  const { data } = await cliente.post('/vacantes', datos);
+  return data.vacante;
+}
+
+export async function eliminarVacante(id) {
+  await cliente.delete(`/vacantes/${id}`);
+}
+
 export default cliente;
