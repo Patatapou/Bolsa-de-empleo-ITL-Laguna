@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
+import { useCatalogos } from '../hooks/useCatalogos.js';
 
-// Catálogo provisional: en la Fase 6 se llena con GET /catalogos.
-const MUNICIPIOS = [
+// Respaldo si el API no responde; el catálogo real llega de GET /catalogos.
+const MUNICIPIOS_RESPALDO = [
   'Torreón',
   'Gómez Palacio',
   'Lerdo',
@@ -28,6 +29,8 @@ const PASOS = [
 
 export default function Inicio() {
   const { autenticado, usuario } = useAuth();
+  const { datos: catalogos } = useCatalogos();
+  const municipios = catalogos?.municipios ?? MUNICIPIOS_RESPALDO;
 
   return (
     <>
@@ -64,7 +67,7 @@ export default function Inicio() {
           <div className="contenedor franja-municipios__interior">
             <p className="franja-municipios__intro">Publicamos en</p>
             <ul className="franja-municipios__lista">
-              {MUNICIPIOS.map((municipio) => (
+              {municipios.map((municipio) => (
                 <li key={municipio}>{municipio}</li>
               ))}
             </ul>

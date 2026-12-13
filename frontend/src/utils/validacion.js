@@ -42,6 +42,71 @@ export function validarLogin({ correo, contrasena }) {
   };
 }
 
+function validarTitulo(valor) {
+  const titulo = valor.trim();
+
+  if (!titulo) return 'El título es obligatorio';
+  if (titulo.length > 120) return 'El título no puede superar los 120 caracteres';
+
+  return '';
+}
+
+function validarEmpresa(valor) {
+  const empresa = valor.trim();
+
+  if (!empresa) return 'La empresa es obligatoria';
+  if (empresa.length > 120) return 'La empresa no puede superar los 120 caracteres';
+
+  return '';
+}
+
+function validarDescripcion(valor) {
+  const descripcion = valor.trim();
+
+  if (!descripcion) return 'La descripción es obligatoria';
+  if (descripcion.length > 2000) return 'La descripción no puede superar los 2000 caracteres';
+
+  return '';
+}
+
+function validarContacto(valor) {
+  const contacto = valor.trim();
+
+  if (!contacto) return 'El contacto es obligatorio';
+  if (contacto.length < 5) return 'El contacto debe tener al menos 5 caracteres';
+  if (contacto.length > 300) return 'El contacto no puede superar los 300 caracteres';
+
+  return '';
+}
+
+function validarSalario(valor) {
+  const salario = valor.trim();
+
+  if (!salario) return '';
+  if (!/^\d+$/.test(salario)) return 'El salario debe ser un número entero mayor o igual a 0';
+
+  return '';
+}
+
+function validarRequisitos(valor) {
+  if (valor.trim().length > 1000) return 'Los requisitos no pueden superar los 1000 caracteres';
+
+  return '';
+}
+
+export function validarVacante({ titulo, empresa, descripcion, modalidad, municipio, contacto, salario, requisitos }) {
+  return {
+    titulo: validarTitulo(titulo),
+    empresa: validarEmpresa(empresa),
+    descripcion: validarDescripcion(descripcion),
+    modalidad: modalidad ? '' : 'Elige una modalidad',
+    municipio: municipio ? '' : 'Elige un municipio',
+    contacto: validarContacto(contacto),
+    salario: validarSalario(salario),
+    requisitos: validarRequisitos(requisitos),
+  };
+}
+
 export function hayErrores(errores) {
   return Object.values(errores).some(Boolean);
 }

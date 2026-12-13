@@ -908,3 +908,447 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Fase 6: listado, detalle y alta ---------- */
+
+.enlace-boton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pagina-vacantes {
+  padding-block: clamp(1.5rem, 4vw, 2.75rem) clamp(3rem, 6vw, 4.5rem);
+}
+
+.pagina-vacantes__encabezado {
+  max-width: 62ch;
+  margin-bottom: 1.5rem;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) minmax(220px, 1.6fr) auto;
+  align-items: end;
+  gap: 0.8rem;
+  padding-block: 1rem 1.25rem;
+  border-top: var(--borde);
+  border-bottom: var(--borde);
+}
+
+.filtros__busqueda {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.filtros__busqueda .campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.filtros > .boton {
+  align-self: end;
+}
+
+.listado__resumen {
+  margin-top: 1.1rem;
+  color: var(--gris);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.listado__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-top: 1.25rem;
+}
+
+.lista-vacantes {
+  margin-top: 0.35rem;
+  border-top: var(--borde);
+}
+
+.vacante-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  padding-block: 1.35rem;
+  border-bottom: var(--borde);
+}
+
+.vacante-fila__cuerpo {
+  min-width: 0;
+}
+
+.vacante-fila__etiquetas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.vacante-fila__municipio {
+  color: var(--gris);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.vacante-fila__titulo {
+  margin-top: 0.4rem;
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+
+.vacante-fila__titulo a {
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.vacante-fila__titulo a:hover {
+  color: var(--ladrillo);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.vacante-fila__empresa {
+  margin-top: 0.12rem;
+  color: var(--tinta-media);
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+
+.vacante-fila__descripcion {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.4rem;
+  color: var(--gris);
+  font-size: 0.93rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.vacante-fila__datos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  min-width: 9rem;
+  text-align: right;
+}
+
+.vacante-fila__salario {
+  color: var(--tinta);
+  font-size: 1.08rem;
+  font-weight: 760;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.vacante-fila__salario span {
+  color: var(--gris);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.vacante-fila__fecha {
+  color: var(--gris);
+  font-size: 0.8rem;
+}
+
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.paginacion__estado {
+  color: var(--gris);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Detalle ---------- */
+
+.detalle-vacante {
+  padding-block: clamp(1.25rem, 3vw, 2.25rem) clamp(3rem, 6vw, 4.5rem);
+}
+
+.detalle-vacante__volver {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.detalle-vacante__cabecera {
+  max-width: 68ch;
+  margin-top: 0.75rem;
+}
+
+.detalle-vacante__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.detalle-vacante__cabecera h1 {
+  max-width: 20ch;
+  margin-top: 0.65rem;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 0.98;
+  font-weight: 780;
+  font-stretch: 108%;
+}
+
+.detalle-vacante__empresa {
+  margin-top: 0.45rem;
+  color: var(--tinta-media);
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.detalle-vacante__meta {
+  margin-top: 0.55rem;
+  color: var(--gris);
+  font-size: 0.88rem;
+}
+
+.detalle-vacante__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 310px);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.detalle-vacante__texto section + section {
+  margin-top: 2rem;
+}
+
+.detalle-vacante__texto h2,
+.detalle-vacante__postular h2,
+.detalle-vacante__admin h2 {
+  font-size: 1.08rem;
+  font-weight: 720;
+}
+
+.detalle-vacante__texto p {
+  margin-top: 0.55rem;
+  color: #34414f;
+}
+
+.texto-largo {
+  white-space: pre-line;
+}
+
+.detalle-vacante__lateral {
+  position: sticky;
+  top: 92px;
+  display: grid;
+  gap: 1rem;
+}
+
+.detalle-vacante__salario {
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radio-md);
+  background: var(--tinta);
+  color: var(--papel-alto);
+}
+
+.detalle-vacante__salario span {
+  display: block;
+  color: rgba(251, 250, 246, 0.68);
+  font-size: 0.78rem;
+}
+
+.detalle-vacante__salario strong {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 1.55rem;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+}
+
+.detalle-vacante__postular {
+  padding: 1.1rem 1.2rem;
+  border: var(--borde);
+  border-radius: var(--radio-md);
+  background: var(--papel-alto);
+}
+
+.detalle-vacante__postular p {
+  margin-top: 0.45rem;
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.detalle-vacante__postular a {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.detalle-vacante__contacto {
+  color: var(--tinta) !important;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.detalle-vacante__admin {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: var(--borde);
+}
+
+.detalle-vacante__admin h2 {
+  margin-bottom: 0.7rem;
+}
+
+.confirmacion {
+  max-width: 34rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--error);
+  border-radius: var(--radio-md);
+  background: var(--error-suave);
+  color: var(--error);
+}
+
+.confirmacion p {
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+
+.confirmacion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.boton--peligro {
+  --boton-fondo: var(--error);
+  --boton-color: #fff;
+  --boton-borde: var(--error);
+}
+
+.boton--peligro:hover {
+  --boton-fondo: #7d1a12;
+  --boton-borde: #7d1a12;
+}
+
+/* ---------- Alta ---------- */
+
+.pagina-formulario {
+  max-width: 920px;
+  padding-block: clamp(1.5rem, 4vw, 2.75rem) clamp(3rem, 6vw, 4.5rem);
+}
+
+.pagina-formulario__encabezado {
+  max-width: 62ch;
+}
+
+.panel-formulario {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  border: var(--borde);
+  border-radius: var(--radio-lg);
+  background: var(--papel-alto);
+}
+
+.formulario__rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.25rem;
+}
+
+.campo--ancho {
+  grid-column: 1 / -1;
+}
+
+.formulario__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+}
+
+.formulario--vacante {
+  margin-top: 0;
+}
+
+textarea.campo__control {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+@media (max-width: 900px) {
+  .detalle-vacante__cuerpo {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle-vacante__lateral {
+    position: static;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filtros__busqueda {
+    grid-column: 1 / -1;
+  }
+
+  .filtros > .boton {
+    justify-self: start;
+  }
+
+  .formulario__rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .campo--ancho {
+    grid-column: auto;
+  }
+
+  .vacante-fila {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .vacante-fila__datos {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    min-width: 0;
+    text-align: left;
+  }
+}
+
+@media (max-width: 540px) {
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle-vacante__lateral {
+    grid-template-columns: 1fr;
+  }
+}
