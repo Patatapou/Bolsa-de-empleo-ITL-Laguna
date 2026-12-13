@@ -495,7 +495,7 @@ Cómo probar en develop (paso E): comandos concretos de esta fase.
 | 2    | Despliegue base en OCI          | 10 %         | Jose Miguel   | 🟨 En curso | —           | ⬜      |
 | 3    | Autenticación y roles          | 15 %        | Hugo          | 🟦 En develop (PR #6) | ✅           | ⬜      |
 | 4    | CRUD de Vacantes                | 15 %        | Hugo          | 🟨 En curso (código verificado; pendiente commit/PR) | —           | ⬜      |
-| 5    | Frontend base y sesión         | 10 %        | Bryan         | ⬜ Pendiente | —           | ⬜      |
+| 5    | Frontend base y sesión         | 10 %        | Bryan         | 🟨 En curso (código verificado; pendiente commit/PR) | —           | ⬜      |
 | 6    | Frontend de vacantes            | 15 %        | Bryan         | ⬜ Pendiente | —           | ⬜      |
 | 7    | Integración, QA, README y demo | 20 %        | Maik + equipo | ⬜ Pendiente | —           | ⬜      |
 | 8    | Extras y plus (opcional)        | —          | ______        | ⬜ Opcional  | —           | ⬜      |
@@ -577,19 +577,19 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 
 **Fase 5 — Frontend base y sesión (Bryan)**
 
-- [ ] F5-01 Crear la app Vite React en `frontend/` con la estructura de la rúbrica (`components`, `pages`, `services/api.js`, `context`) y dependencias justificadas (router, cliente HTTP).
-- [ ] F5-02 `frontend/.env.example` con la URL del API.
-- [ ] F5-03 `services/api.js`: cliente centralizado, token Bearer en cada petición, errores normalizados a `message`, 401 → cerrar sesión.
-- [ ] F5-04 Dirección visual con `frontend-design`: paleta, tipografía, espaciados, tono acorde al ITL/Laguna; layout (navegación, contenedor, pie) y componentes base (botón, campo, select, tarjeta, insignia, spinner, estado vacío, mensaje de error).
-- [ ] F5-05 Contexto de autenticación (iniciar/cerrar sesión, persistencia, rol disponible).
-- [ ] F5-06 Router con las rutas de 3.7 y ruta protegida (redirige a login recordando el destino).
-- [ ] F5-07 Página **Inicio**: qué problema resuelve y accesos al listado y al alta.
-- [ ] F5-08 Páginas **Login y Registro**: formularios controlados, validación en cliente y errores del servidor visibles.
-- [ ] F5-09 Página **404**.
-- [ ] F5-10 Job `frontend` en CI (instalación limpia, lint, build).
-- [ ] F5-11 Verificación visual con `agent-browser` (registro, login, logout, ruta protegida, URL inexistente, vista móvil).
+- [x] F5-01 Crear la app Vite React en `frontend/` con la estructura de la rúbrica (`components`, `pages`, `services/api.js`, `context`) y dependencias justificadas (router, cliente HTTP).
+- [x] F5-02 `frontend/.env.example` con la URL del API.
+- [x] F5-03 `services/api.js`: cliente centralizado, token Bearer en cada petición, errores normalizados a `message`, 401 → cerrar sesión.
+- [x] F5-04 Dirección visual con `frontend-design`: paleta, tipografía, espaciados, tono acorde al ITL/Laguna; layout (navegación, contenedor, pie) y componentes base (botón, campo, select, tarjeta, insignia, spinner, estado vacío, mensaje de error). Aplicado con la skill instalada el 2026-12-13 (ver D23 y D28).
+- [x] F5-05 Contexto de autenticación (iniciar/cerrar sesión, persistencia, rol disponible).
+- [x] F5-06 Router con las rutas de 3.7 y ruta protegida (redirige a login recordando el destino).
+- [x] F5-07 Página **Inicio**: qué problema resuelve y accesos al listado y al alta.
+- [x] F5-08 Páginas **Login y Registro**: formularios controlados, validación en cliente y errores del servidor visibles.
+- [x] F5-09 Página **404**.
+- [x] F5-10 Job `frontend` en CI (instalación limpia, lint, build).
+- [x] F5-11 Verificación visual con `agent-browser` (registro, login, logout, ruta protegida, URL inexistente, vista móvil). Recorrido completo en escritorio y vista móvil comprobada con un marco de 375 px (sin desbordes, navegación en dos filas y portada legible).
 - [ ] F5-12 Acción manual: agregar el check `frontend` a las protecciones de rama (bloque 🔧).
-- [ ] F5-13 README del frontend, tablero y PARADA.
+- [x] F5-13 README del frontend, tablero y PARADA.
 
 **Fase 6 — Frontend de vacantes (Bryan)**
 
@@ -657,6 +657,12 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 | D20 | Listado y paginación | Solo activas, orden `createdAt` descendente; `page` desde 1 y `limit` de 1 a 50 (10 por defecto); detalle inactivo → 404 | 2026-12-12 | Juan Hugo |
 | D21 | Seed de ejemplo | 15 vacantes ficticias; usuario/admin desde `SEED_*`; idempotente; bloqueado en producción salvo `SEED_ALLOW_PRODUCTION=true` | 2026-12-12 | Juan Hugo |
 | D22 | Defensa ante inyección en query | Esquema Zod estricto para el query del listado: parámetros desconocidos u operadores (`modalidad[$ne]`) → 400 | 2026-12-12 | Juan Hugo |
+| D23 | Identidad visual del frontend | Azul institucional `#0a2342`, ladrillo lagunero `#a83e1c` y papel de cal `#f2f1ea`; tipografía **Archivo Variable** (ejes peso/ancho) auto-hospedada con `@fontsource-variable/archivo@5.3.1` (OFL-1.1); franja de municipios como única pieza de énfasis | 2026-12-13 | Bryan |
+| D24 | Cliente HTTP del frontend | Axios `1.22` centralizado en `services/api.js`, con interceptor de `Authorization: Bearer`, errores normalizados a `ErrorApi { message, estado }` y URL por `VITE_API_URL` (`http://localhost:3000/api` en local, `/api` tras Nginx) | 2026-12-13 | Bryan |
+| D25 | Persistencia de sesión | Token y usuario en `localStorage`; al recargar se valida con `GET /auth/me`; cualquier `401` cierra sesión y redirige a `/login` recordando el destino | 2026-12-13 | Bryan |
+| D26 | Rutas del frontend en la Fase 5 | Se habilitan `/`, `/login`, `/registro`, `/vacantes/nueva` (protegida) y 404; `/vacantes` y el detalle llegan en la Fase 6 y hoy muestran la 404 propia | 2026-12-13 | Bryan |
+| D27 | Dependencias del frontend | React `19.3.1`, React Router `7.18.7`, Axios `1.22.0`, Vite `8.4.2`, ESLint `10.17.0` y `@fontsource-variable/archivo 5.3.1` (OFL-1.1, fuente auto-hospedada); versiones comprobadas en el registro de npm | 2026-12-13 | Bryan |
+| D28 | Revisión de diseño con `frontend-design` | Se eliminan los indicios de diseño plantilla que marcó la skill: sin etiquetas en MAYÚSCULAS con tracking, sin resaltar una sola palabra del titular, sin rejilla de tarjetas idénticas, sin viñetas con puntos medios ni flechas en botones. Se conserva la paleta acordada y se añade Archivo Variable auto-hospedada | 2026-12-13 | Bryan |
 
 ### 6.4 Acciones manuales pendientes
 
@@ -676,7 +682,7 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 | M12 | PM2 con arranque automático y Nginx con proxy `/api` | 2 | Jose Miguel | ✅ |
 | M13 | Probar por IP pública (y documentar túnel SSH de respaldo) | 2 | Jose Miguel | ✅ |
 | M14 | Redeploy tras cada fase que llega a `main`                                    | 3–7 | Maik                          | ⬜                                                  |
-| M15 | Agregar check `frontend` a las protecciones                                   | 5    | Maik                          | ⬜                                                  |
+| M15 | Agregar check `frontend` a las protecciones                                   | 5    | Maik                          | 🟨 Job creado en CI; falta el primer run y agregarlo a las protecciones |
 | M16 | Ensayo de demo con los tres y entrega (IP, usuarios por canal privado, nombres) | 7    | Maik + equipo                 | ⬜                                                  |
 | M17 | (Opcional) Subdominio y HTTPS                                                   | 8    | Maik                          | ⬜                                                  |
 | M18 | Agregar `SEED_USER_*` y `SEED_ADMIN_*` al `.env` local y correr `npm run seed`  | 4    | Juan Hugo                     | ⬜                                                  |
@@ -689,6 +695,7 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 | 1 | Jose Miguel | 2026-12-11 | Integrada en develop | Integrada en main | Backend base, CI, lint, pruebas, health check y protección de ramas completados. |
 | 3 | Juan Hugo | 2026-12-12 | Integrada en develop (PR #6) | — pendiente | Modelo Usuario, bcrypt costo 12, JWT 1 día, `/auth/me`, `permitirRoles`, rate limit de auth y `docs/API.md`. Verificado: lint limpio, formato Prettier y 20 tests en verde (2 de base + 18 de auth). Verificado también con Mongo local real (base temporal `bolsa_empleo_itl_smoke_auth`): health `connected`, registro 201, login 200, `/me` 200 y login incorrecto 401. Falta que Maik redespliegue (M14). |
 | 4 | Juan Hugo | 2026-12-12 | — pendiente | — pendiente | Modelo Vacante, catálogos, validaciones Zod, CRUD con permisos, búsqueda/filtros/paginación, `GET /catalogos`, seed de 15 vacantes y contrato completo en `docs/API.md`. Verificado: lint y Prettier limpios, 56 tests en verde (2 base + 18 auth + 36 vacantes); seed idempotente en base temporal `bolsa_empleo_itl_smoke_seed`; API real con Mongo local: health `connected`, listado/paginación/filtros/búsqueda correctos, inyección `modalidad[$ne]` → 400, crear 201, editar 200, DELETE usuario 403 y admin 204; los datos persistieron entre procesos. Falta commit/PR de Juan Hugo y redeploy (M14). |
+| 5 | Bryan | 2026-12-13 | — pendiente | — pendiente | SPA Vite + React Router con `components`, `pages`, `services/api.js`, `context` y `styles`; identidad visual revisada con `frontend-design` (azul institucional, ladrillo lagunero y papel de cal; Archivo Variable auto-hospedada); sesión con `localStorage` validada contra `/auth/me`; Inicio, Login, Registro, 404 y ruta protegida `/vacantes/nueva` con aviso temporal; job `frontend` en CI. Verificado: `npm run lint` sin errores, `npm run build` correcto (332 kB JS / 13 kB CSS) y recorrido real con navegador integrado sobre API + Mongo locales: registro 201 → Inicio, sesión persistente tras recargar (1 llamada a `/auth/me`), 404 propia en `/vacantes`, redirección a `/login` y regreso a `/vacantes/nueva`, `401` con mensaje "Credenciales inválidas" y vista móvil a 375 px sin desbordes. Falta commit/PR de Bryan y M15. |
 
 ### 6.6 Riesgos y criterio de recorte
 

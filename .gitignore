@@ -25,3 +25,7 @@ Thumbs.db
 # Archivos temporales
 *.tmp
 *.temp
+
+# Skills locales del agente (no forman parte de la entrega)
+.agents/
+skills-lock.json
