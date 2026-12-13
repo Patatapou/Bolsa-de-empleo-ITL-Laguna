@@ -26,8 +26,10 @@ const source =
         MONGO_URI: 'mongodb://127.0.0.1:27017/bolsa_empleo_itl_test',
         JWT_SECRET: 'test-secret-with-at-least-32-characters',
         FRONTEND_ORIGIN: 'http://localhost:5173',
+        RATE_LIMIT_WINDOW_MS: '60000',
+        RATE_LIMIT_MAX: '100000',
+        AUTH_RATE_LIMIT_WINDOW_MS: '60000',
         AUTH_RATE_LIMIT_MAX: '1000',
-        ...process.env,
       }
     : process.env;
 
