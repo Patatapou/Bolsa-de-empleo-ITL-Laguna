@@ -493,8 +493,8 @@ Cómo probar en develop (paso E): comandos concretos de esta fase.
 | 0    | Gobierno y andamiaje            | 5 %         | Jose Miguel   | 🟩 En main | ✅           | ✅      |
 | 1    | Backend base y CI               | 10 %        | Jose Miguel   | 🟩 En main | ✅           | ✅      |
 | 2    | Despliegue base en OCI          | 10 %         | Jose Miguel   | 🟨 En curso | —           | ⬜      |
-| 3    | Autenticación y roles          | 15 %        | Hugo          | ⬜ Pendiente | —           | ⬜      |
-| 4    | CRUD de Vacantes                | 15 %        | Hugo          | ⬜ Pendiente | —           | ⬜      |
+| 3    | Autenticación y roles          | 15 %        | Hugo          | 🟦 En develop (PR #6) | ✅           | ⬜      |
+| 4    | CRUD de Vacantes                | 15 %        | Hugo          | 🟨 En curso (código verificado; pendiente commit/PR) | —           | ⬜      |
 | 5    | Frontend base y sesión         | 10 %        | Bryan         | ⬜ Pendiente | —           | ⬜      |
 | 6    | Frontend de vacantes            | 15 %        | Bryan         | ⬜ Pendiente | —           | ⬜      |
 | 7    | Integración, QA, README y demo | 20 %        | Maik + equipo | ⬜ Pendiente | —           | ⬜      |
@@ -546,35 +546,34 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 - [x] F2-08 Actualizar README (sección OCI), tablero y documentación base.
 
 **Fase 3 — Autenticación y roles (Hugo)**
-
-- [ ] F3-01 Modelo Usuario: correo único en minúsculas, contraseña no seleccionable por defecto, rol `usuario`/`admin`, timestamps.
-- [ ] F3-02 Hash con bcrypt (costo 12) solo cuando la contraseña cambia; método para comparar.
-- [ ] F3-03 Esquemas de validación de registro y login (correo válido, contraseña mínima de 8, nombre acotado).
-- [ ] F3-04 `POST /auth/register`: rol forzado a `usuario`, correo duplicado con mensaje claro, devuelve token y usuario sin contraseña.
-- [ ] F3-05 `POST /auth/login`: mensaje genérico ante fallo, devuelve token y usuario.
-- [ ] F3-06 Middleware `auth` (token Bearer, verificación, carga del usuario, 401 uniforme) y `GET /auth/me`.
-- [ ] F3-07 Middleware de roles reutilizable (`permitirRoles`) con 403.
-- [ ] F3-08 Rate limit estricto para login y registro (configurable por entorno).
-- [ ] F3-09 Tests: registro, duplicado, validaciones, login correcto/incorrecto, `/me` con y sin token, token inválido/expirado, el rol no se eleva por registro, ninguna respuesta contiene la contraseña.
-- [ ] F3-10 Documentar auth en `docs/API.md`.
-- [ ] F3-11 Actualizar `.env.example`, tablero y PARADA.
+- [x] F3-01 Modelo Usuario: correo único en minúsculas, contraseña no seleccionable por defecto, rol `usuario`/`admin`, timestamps.
+- [x] F3-02 Hash con bcrypt (costo 12) solo cuando la contraseña cambia; método para comparar.
+- [x] F3-03 Esquemas de validación de registro y login (correo válido, contraseña mínima de 8, nombre acotado).
+- [x] F3-04 `POST /auth/register`: rol forzado a `usuario`, correo duplicado con mensaje claro, devuelve token y usuario sin contraseña.
+- [x] F3-05 `POST /auth/login`: mensaje genérico ante fallo, devuelve token y usuario.
+- [x] F3-06 Middleware `auth` (token Bearer, verificación, carga del usuario, 401 uniforme) y `GET /auth/me`.
+- [x] F3-07 Middleware de roles reutilizable (`permitirRoles`) con 403.
+- [x] F3-08 Rate limit estricto para login y registro (configurable por entorno).
+- [x] F3-09 Tests: registro, duplicado, validaciones, login correcto/incorrecto, `/me` con y sin token, token inválido/expirado, el rol no se eleva por registro, ninguna respuesta contiene la contraseña.
+- [x] F3-10 Documentar auth en `docs/API.md`.
+- [x] F3-11 Actualizar `.env.example`, tablero y PARADA.
 
 **Fase 4 — CRUD de Vacantes (Hugo)**
 
-- [ ] F4-01 `grill-me` para confirmar catálogo final de modalidades/municipios y campos.
-- [ ] F4-02 Modelo Vacante con catálogos centralizados, referencia al autor e índices (modalidad, municipio, fecha, texto).
-- [ ] F4-03 Esquemas de validación: crear, editar (campos permitidos) y query del listado (enums, `q`, `page`, `limit` con tope).
-- [ ] F4-04 `GET /vacantes`: solo activas, más recientes primero, **filtros modalidad y municipio combinables**, búsqueda de texto segura, paginación con total/página/páginas.
-- [ ] F4-05 `GET /vacantes/:id`: validar identificador, 404 si no existe, autor con datos mínimos.
-- [ ] F4-06 `POST /vacantes` protegido: autor desde el token, limpieza de espacios, rechazo de campos no permitidos.
-- [ ] F4-07 `PUT /vacantes/:id`: solo autor o admin, no se puede cambiar el autor, validación.
-- [ ] F4-08 `DELETE /vacantes/:id`: **solo admin** (usuario → 403, sin token → 401).
-- [ ] F4-09 `GET /catalogos` (modalidades y municipios válidos).
-- [ ] F4-10 Seed (`npm run seed`): 12–20 vacantes ficticias con sabor local + un **usuario y un admin de prueba** desde variables de entorno; se niega a correr en producción sin autorización.
-- [ ] F4-11 Tests: CRUD completo, permisos (usuario/admin/sin token), filtros solos y combinados, paginación, id inválido, entradas inválidas, inyección de operadores neutralizada.
-- [ ] F4-12 Verificar persistencia: reiniciar Node con Mongo arriba y comprobar que los datos siguen.
-- [ ] F4-13 Completar `docs/API.md` (rutas, parámetros, ejemplos de respuesta y errores) pensando en que Bryan lo consume.
-- [ ] F4-14 Actualizar tablero y PARADA.
+- [x] F4-01 `grill-me` para confirmar catálogo final de modalidades/municipios y campos.
+- [x] F4-02 Modelo Vacante con catálogos centralizados, referencia al autor e índices (modalidad, municipio, fecha, búsqueda).
+- [x] F4-03 Esquemas de validación: crear, editar (campos permitidos) y query del listado (enums, `q`, `page`, `limit` con tope).
+- [x] F4-04 `GET /vacantes`: solo activas, más recientes primero, **filtros modalidad y municipio combinables**, búsqueda de texto segura, paginación con total/página/páginas.
+- [x] F4-05 `GET /vacantes/:id`: validar identificador, 404 si no existe, autor con datos mínimos.
+- [x] F4-06 `POST /vacantes` protegido: autor desde el token, limpieza de espacios, rechazo de campos no permitidos.
+- [x] F4-07 `PUT /vacantes/:id`: solo autor o admin, no se puede cambiar el autor, validación.
+- [x] F4-08 `DELETE /vacantes/:id`: **solo admin** (usuario → 403, sin token → 401).
+- [x] F4-09 `GET /catalogos` (modalidades y municipios válidos).
+- [x] F4-10 Seed (`npm run seed`): 15 vacantes ficticias con sabor local + un **usuario y un admin de prueba** desde variables de entorno; se niega a correr en producción sin autorización.
+- [x] F4-11 Tests: CRUD completo, permisos (usuario/admin/sin token), filtros solos y combinados, paginación, id inválido, entradas inválidas, inyección de operadores neutralizada.
+- [x] F4-12 Verificar persistencia: reiniciar Node con Mongo arriba y comprobar que los datos siguen.
+- [x] F4-13 Completar `docs/API.md` (rutas, parámetros, ejemplos de respuesta y errores) pensando en que Bryan lo consume.
+- [x] F4-14 Actualizar tablero y PARADA.
 
 **Fase 5 — Frontend base y sesión (Bryan)**
 
@@ -648,6 +647,16 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 | D10 | Dónde se compila el frontend (servidor o fuera) | Localmente; se transfiere `frontend/dist` por SFTP para evitar consumir la RAM limitada de OCI | 2026-12-11 | Jose Miguel |
 | D11 | Subdominio asignado por el profesor | Pendiente; mientras tanto se usará la IP pública | 2026-12-11 | Jose Miguel |
 | D12 | Fecha de entrega y fecha/hora de la demo                                                                        | Martes 15 de diciembre de 2026 a las 19:00; entrega y demo                                                                                          | 2026-12-11 | Jose Miguel |
+| D13 | Formato de respuestas de auth | `{ token, usuario }` en register/login y `{ usuario }` en `/auth/me`, con claves en español; id como string | 2026-12-12 | Juan Hugo |
+| D14 | Rate limit de auth | 10 intentos / 15 min, configurable con `AUTH_RATE_LIMIT_WINDOW_MS` y `AUTH_RATE_LIMIT_MAX` | 2026-12-12 | Juan Hugo |
+| D15 | Librerías de auth | `bcrypt@6.0.0` (costo 12, binario nativo verificado en Node 26) y `jsonwebtoken@9.0.3`; sin fallback a bcryptjs | 2026-12-12 | Juan Hugo |
+| D16 | Campos de contacto y salario | Un solo `contacto` obligatorio de 5 a 300 caracteres; `salario` numérico opcional (entero ≥ 0) y `requisitos` de texto opcional | 2026-12-12 | Juan Hugo |
+| D17 | Semántica del PUT | Actualización parcial: solo los campos enviados, al menos uno; el autor nunca se puede cambiar | 2026-12-12 | Juan Hugo |
+| D18 | Tipo de borrado | Físico (`findByIdAndDelete`); las vacantes inactivas permanecen ocultas del listado y del detalle | 2026-12-12 | Juan Hugo |
+| D19 | Búsqueda `q` | Parcial en título/empresa/descripción con regex escapado e insensible a mayúsculas; sin índice `$text` | 2026-12-12 | Juan Hugo |
+| D20 | Listado y paginación | Solo activas, orden `createdAt` descendente; `page` desde 1 y `limit` de 1 a 50 (10 por defecto); detalle inactivo → 404 | 2026-12-12 | Juan Hugo |
+| D21 | Seed de ejemplo | 15 vacantes ficticias; usuario/admin desde `SEED_*`; idempotente; bloqueado en producción salvo `SEED_ALLOW_PRODUCTION=true` | 2026-12-12 | Juan Hugo |
+| D22 | Defensa ante inyección en query | Esquema Zod estricto para el query del listado: parámetros desconocidos u operadores (`modalidad[$ne]`) → 400 | 2026-12-12 | Juan Hugo |
 
 ### 6.4 Acciones manuales pendientes
 
@@ -670,6 +679,7 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 | M15 | Agregar check `frontend` a las protecciones                                   | 5    | Maik                          | ⬜                                                  |
 | M16 | Ensayo de demo con los tres y entrega (IP, usuarios por canal privado, nombres) | 7    | Maik + equipo                 | ⬜                                                  |
 | M17 | (Opcional) Subdominio y HTTPS                                                   | 8    | Maik                          | ⬜                                                  |
+| M18 | Agregar `SEED_USER_*` y `SEED_ADMIN_*` al `.env` local y correr `npm run seed`  | 4    | Juan Hugo                     | ⬜                                                  |
 
 ### 6.5 Bitácora de fases
 
@@ -677,6 +687,8 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 | ---- | ----------- | --------------- | ------------ | --------- | ----- |
 | 0 | Jose Miguel | 2026-12-11 | Integrada en develop | Integrada en main | Andamiaje completado; colaboradores y MongoDB local verificados. |
 | 1 | Jose Miguel | 2026-12-11 | Integrada en develop | Integrada en main | Backend base, CI, lint, pruebas, health check y protección de ramas completados. |
+| 3 | Juan Hugo | 2026-12-12 | Integrada en develop (PR #6) | — pendiente | Modelo Usuario, bcrypt costo 12, JWT 1 día, `/auth/me`, `permitirRoles`, rate limit de auth y `docs/API.md`. Verificado: lint limpio, formato Prettier y 20 tests en verde (2 de base + 18 de auth). Verificado también con Mongo local real (base temporal `bolsa_empleo_itl_smoke_auth`): health `connected`, registro 201, login 200, `/me` 200 y login incorrecto 401. Falta que Maik redespliegue (M14). |
+| 4 | Juan Hugo | 2026-12-12 | — pendiente | — pendiente | Modelo Vacante, catálogos, validaciones Zod, CRUD con permisos, búsqueda/filtros/paginación, `GET /catalogos`, seed de 15 vacantes y contrato completo en `docs/API.md`. Verificado: lint y Prettier limpios, 56 tests en verde (2 base + 18 auth + 36 vacantes); seed idempotente en base temporal `bolsa_empleo_itl_smoke_seed`; API real con Mongo local: health `connected`, listado/paginación/filtros/búsqueda correctos, inyección `modalidad[$ne]` → 400, crear 201, editar 200, DELETE usuario 403 y admin 204; los datos persistieron entre procesos. Falta commit/PR de Juan Hugo y redeploy (M14). |
 
 ### 6.6 Riesgos y criterio de recorte
 
