@@ -17,6 +17,17 @@ function etiquetaModalidad(valor) {
   return valor.charAt(0).toUpperCase() + valor.slice(1);
 }
 
+function iniciales(nombre) {
+  return nombre
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((palabra) => palabra.charAt(0))
+    .join('')
+    .toUpperCase();
+}
+
 function Buscador({ q, alBuscar }) {
   const [texto, setTexto] = useState(q);
 
@@ -163,6 +174,10 @@ function Resultados({ modalidad, municipio, q, pagina, desde, hayFiltros, alCamb
         {vacantes.map((vacante) => (
           <li key={vacante.id}>
             <article className="vacante-fila">
+              <div className="vacante-fila__marca" aria-hidden="true">
+                {iniciales(vacante.empresa)}
+              </div>
+
               <div className="vacante-fila__cuerpo">
                 <div className="vacante-fila__etiquetas">
                   <Insignia variante={vacante.modalidad}>{vacante.modalidad}</Insignia>
@@ -180,11 +195,13 @@ function Resultados({ modalidad, municipio, q, pagina, desde, hayFiltros, alCamb
               </div>
 
               <div className="vacante-fila__datos">
-                {vacante.salario !== null && vacante.salario !== undefined && (
+                {vacante.salario !== null && vacante.salario !== undefined ? (
                   <p className="vacante-fila__salario">
                     {formatearSalario(vacante.salario)}
                     <span> al mes</span>
                   </p>
+                ) : (
+                  <p className="vacante-fila__salario vacante-fila__salario--convenir">A convenir</p>
                 )}
                 <p className="vacante-fila__fecha">
                   <time dateTime={vacante.createdAt}>{formatearFecha(vacante.createdAt)}</time>
@@ -284,55 +301,66 @@ export default function Vacantes() {
         </Alerta>
       )}
 
-      <div className="filtros" aria-label="Filtros de vacantes">
-        <Selector
-          id="filtro-modalidad"
-          etiqueta="Modalidad"
-          value={modalidad}
-          onChange={(evento) => actualizarFiltro('modalidad', evento.target.value)}
-          disabled={cargandoCatalogos || !catalogos}
-        >
-          <option value="">Todas</option>
-          {catalogos?.modalidades.map((valor) => (
-            <option key={valor} value={valor}>
-              {etiquetaModalidad(valor)}
-            </option>
-          ))}
-        </Selector>
+      <div className="pagina-vacantes__cuerpo">
+        <aside className="filtros-panel" aria-labelledby="filtros-titulo">
+          <div className="filtros-panel__encabezado">
+            <h2 id="filtros-titulo">Filtrar vacantes</h2>
+            <p>Ajusta la búsqueda a lo que necesitas.</p>
+          </div>
 
-        <Selector
-          id="filtro-municipio"
-          etiqueta="Municipio"
-          value={municipio}
-          onChange={(evento) => actualizarFiltro('municipio', evento.target.value)}
-          disabled={cargandoCatalogos || !catalogos}
-        >
-          <option value="">Todos</option>
-          {catalogos?.municipios.map((valor) => (
-            <option key={valor} value={valor}>
-              {valor}
-            </option>
-          ))}
-        </Selector>
+          <div className="filtros" aria-label="Filtros de vacantes">
+            <Selector
+              id="filtro-modalidad"
+              etiqueta="Modalidad"
+              value={modalidad}
+              onChange={(evento) => actualizarFiltro('modalidad', evento.target.value)}
+              disabled={cargandoCatalogos || !catalogos}
+            >
+              <option value="">Todas</option>
+              {catalogos?.modalidades.map((valor) => (
+                <option key={valor} value={valor}>
+                  {etiquetaModalidad(valor)}
+                </option>
+              ))}
+            </Selector>
 
-        <Buscador key={q} q={q} alBuscar={(texto) => actualizarFiltro('q', texto)} />
+            <Selector
+              id="filtro-municipio"
+              etiqueta="Municipio"
+              value={municipio}
+              onChange={(evento) => actualizarFiltro('municipio', evento.target.value)}
+              disabled={cargandoCatalogos || !catalogos}
+            >
+              <option value="">Todos</option>
+              {catalogos?.municipios.map((valor) => (
+                <option key={valor} value={valor}>
+                  {valor}
+                </option>
+              ))}
+            </Selector>
 
-        <Boton variante="fantasma" onClick={limpiar} disabled={!hayFiltros}>
-          Limpiar
-        </Boton>
+            <Buscador key={q} q={q} alBuscar={(texto) => actualizarFiltro('q', texto)} />
+
+            <Boton variante="fantasma" onClick={limpiar} disabled={!hayFiltros}>
+              Limpiar
+            </Boton>
+          </div>
+        </aside>
+
+        <section className="resultados" aria-label="Resultados de la búsqueda">
+          <Resultados
+            key={`${modalidad}|${municipio}|${q}|${pagina}`}
+            modalidad={modalidad}
+            municipio={municipio}
+            q={q}
+            pagina={pagina}
+            desde={desde}
+            hayFiltros={hayFiltros}
+            alCambiarPagina={cambiarPagina}
+            alLimpiar={limpiar}
+          />
+        </section>
       </div>
-
-      <Resultados
-        key={`${modalidad}|${municipio}|${q}|${pagina}`}
-        modalidad={modalidad}
-        municipio={municipio}
-        q={q}
-        pagina={pagina}
-        desde={desde}
-        hayFiltros={hayFiltros}
-        alCambiarPagina={cambiarPagina}
-        alLimpiar={limpiar}
-      />
     </div>
   );
 }

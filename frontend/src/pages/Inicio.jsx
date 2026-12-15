@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
 import { useCatalogos } from '../hooks/useCatalogos.js';
+import heroLaguna from '../images/hero-laguna.svg';
+import logo from '../images/logo-tec.png';
 
 // Respaldo si el API no responde; el catálogo real llega de GET /catalogos.
 const MUNICIPIOS_RESPALDO = [
@@ -31,36 +33,72 @@ export default function Inicio() {
   const { autenticado, usuario } = useAuth();
   const { datos: catalogos } = useCatalogos();
   const municipios = catalogos?.municipios ?? MUNICIPIOS_RESPALDO;
+  const modalidades = catalogos?.modalidades?.length ?? 3;
 
   return (
     <>
       <section className="portada">
         <div className="contenedor portada__interior">
-          <h1 className="portada__titulo">Trabajo cerca de casa.</h1>
-          <p className="portada__texto">
-            Vacantes de empresas de la Comarca Lagunera para estudiantes y egresados del Instituto
-            Tecnológico de La Laguna.
-          </p>
+          <div className="portada__contenido">
+            <p className="portada__antetitulo">
+              Bolsa de empleo · Instituto Tecnológico de La Laguna
+            </p>
+            <h1 className="portada__titulo">Trabajo cerca de casa.</h1>
+            <p className="portada__texto">
+              Vacantes de empresas de la Comarca Lagunera para estudiantes y egresados del Instituto
+              Tecnológico de La Laguna.
+            </p>
 
-          <div className="portada__acciones">
-            <Link to="/vacantes" className="boton boton--primario boton--grande">
-              Ver vacantes
-            </Link>
-            <Link to="/vacantes/nueva" className="boton boton--secundario boton--grande">
-              Publicar vacante
-            </Link>
+            <div className="portada__datos">
+              <div>
+                <strong>{municipios.length}</strong>
+                <span>municipios</span>
+              </div>
+              <div>
+                <strong>{modalidades}</strong>
+                <span>modalidades</span>
+              </div>
+              <div>
+                <strong>ITL</strong>
+                <span>comunidad lagunera</span>
+              </div>
+            </div>
+
+            <div className="portada__acciones">
+              <Link to="/vacantes" className="boton boton--primario boton--grande">
+                Ver vacantes
+              </Link>
+              <a href="#como-funciona" className="boton boton--secundario boton--grande">
+                Cómo funciona
+              </a>
+            </div>
+
+            {autenticado ? (
+              <p className="portada__sesion">
+                Sesión iniciada como <strong>{usuario.nombre}</strong> ({usuario.rol}).
+              </p>
+            ) : (
+              <p className="portada__sesion">
+                ¿Representas a una empresa? <Link to="/registro">Crea una cuenta</Link> para
+                publicar.
+              </p>
+            )}
           </div>
 
-          {autenticado ? (
-            <p className="portada__sesion">
-              Sesión iniciada como <strong>{usuario.nombre}</strong> ({usuario.rol}).
-            </p>
-          ) : (
-            <p className="portada__sesion">
-              ¿Representas a una empresa? <Link to="/registro">Crea una cuenta</Link> para
-              publicar.
-            </p>
-          )}
+          <figure className="portada__figura">
+            <img
+              className="portada__ilustracion"
+              src={heroLaguna}
+              alt="Mapa ilustrado de la Comarca Lagunera con los municipios conectados entre sí."
+            />
+            <figcaption className="portada__sello">
+              <img className="portada__sello-logo" src={logo} alt="" />
+              <span>
+                <strong>Instituto Tecnológico de La Laguna</strong>
+                <span>Bolsa de empleo</span>
+              </span>
+            </figcaption>
+          </figure>
         </div>
 
         <div className="franja-municipios">
@@ -95,9 +133,9 @@ export default function Inicio() {
       </section>
 
       <section className="seccion seccion--franja" aria-labelledby="para-empresas">
-        <div className="contenedor seccion__dos-columnas">
-          <div>
-            <h2 id="para-empresas">Publica la vacante de tu empresa</h2>
+        <div className="contenedor seccion__empresas">
+          <h2 id="para-empresas">Publica la vacante de tu empresa</h2>
+          <div className="seccion__empresas-texto">
             <p>
               El formulario pide título, descripción, modalidad, municipio y una forma de contacto.
               La oferta aparece en el listado público y queda ligada a la cuenta que la publicó.
@@ -105,14 +143,6 @@ export default function Inicio() {
             <p className="texto-suave">
               Solo el personal administrador del sitio puede retirar una vacante del listado.
             </p>
-          </div>
-          <div className="seccion__acciones">
-            <Link to="/vacantes/nueva" className="boton boton--primario">
-              Publicar vacante
-            </Link>
-            <Link to="/login" className="boton boton--fantasma">
-              Ya tengo cuenta
-            </Link>
           </div>
         </div>
       </section>

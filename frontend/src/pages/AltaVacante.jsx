@@ -135,8 +135,9 @@ export default function AltaVacante() {
         </Alerta>
       )}
 
-      <div className="panel-formulario">
-        <form className="formulario formulario--vacante" onSubmit={enviar} noValidate>
+      <div className="alta__cuerpo">
+        <div className="panel-formulario">
+          <form className="formulario formulario--vacante" onSubmit={enviar} noValidate>
           <div className="formulario__rejilla">
             <Campo
               id="vacante-titulo"
@@ -259,6 +260,20 @@ export default function AltaVacante() {
             </Link>
           </div>
         </form>
+        </div>
+
+        <aside className="alta__consejos" aria-labelledby="consejos-alta">
+          <h2 id="consejos-alta">Antes de publicar</h2>
+          <ul className="alta__lista">
+            <li>Sé específico en el título: el puesto se entiende mejor que una categoría amplia.</li>
+            <li>Describe las tareas, el equipo y las condiciones reales del trabajo.</li>
+            <li>Deja un correo o teléfono que revises con frecuencia.</li>
+            <li>El salario es opcional, pero ayuda a que lleguen solicitudes más informadas.</li>
+          </ul>
+          <p className="alta__nota">
+            La vacante aparecerá en el listado público en cuanto la envíes.
+          </p>
+        </aside>
       </div>
     </div>
   );

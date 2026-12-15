@@ -671,6 +671,7 @@ Estados: ⬜ Pendiente · 🟨 En curso · 🟦 En PR / en develop · 🟩 En ma
 | D34 | Catálogos y formato | `useCatalogos` cachea `GET /catalogos` a nivel de módulo; Inicio usa un respaldo estático si falla y el listado/alta muestran error con reintento; fechas con `Intl.DateTimeFormat('es-MX')` y salario con `Intl.NumberFormat` en MXN | 2026-12-13 | Bryan |
 | D35 | Pruebas del frontend | Vitest `5.1.2` + Testing Library (`@testing-library/react 16.3.3`, `jest-dom 8.0.0`, `user-event 14.6.15`) con `jsdom 31.3.0`; 9 pruebas de listado, detalle y alta; `npm test` agregado al job `frontend` de CI | 2026-12-13 | Bryan |
 | D36 | Accesibilidad y responsive | Etiquetas ligadas, foco visible, foco al primer error y contraste corregido en fechas; nombre accesible de la marca coincidente con su texto visible; Lighthouse 1.0 en accesibilidad y buenas prácticas; verificado a 375, 768 y escritorio sin desbordes | 2026-12-13 | Bryan |
+| D37 | Pasada visual posterior (autorizada) | Portada con mapa SVG propio de la Comarca, sello institucional, datos de catálogo y jerarquía tipográfica; listado con panel de filtros, filas con iniciales y «A convenir» cuando falta salario; detalle con CTA de correo; alta con panel de consejos; acceso en dos columnas y envío a ancho completo; pie en columnas. Se movieron las media queries al final del CSS para que los estilos base no anularan el responsive. Sin recursos generados por IA (generación de imágenes no disponible); ilustraciones y patrones son SVG propios | 2026-12-14 | Bryan |
 
 ### 6.4 Acciones manuales pendientes
 

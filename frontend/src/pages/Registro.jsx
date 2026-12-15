@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import AccesoLayout from '../components/AccesoLayout.jsx';
 import Alerta from '../components/Alerta.jsx';
 import Boton from '../components/Boton.jsx';
 import Campo from '../components/Campo.jsx';
@@ -59,7 +60,7 @@ export default function Registro() {
   }
 
   return (
-    <div className="contenedor pagina-acceso">
+    <AccesoLayout>
       <Tarjeta className="pagina-acceso__tarjeta">
         <h1>Crear cuenta</h1>
         <p className="pagina-acceso__texto">
@@ -117,6 +118,6 @@ export default function Registro() {
           ¿Ya tienes cuenta? <Link to="/login">Entra aquí</Link>
         </p>
       </Tarjeta>
-    </div>
+    </AccesoLayout>
   );
 }
