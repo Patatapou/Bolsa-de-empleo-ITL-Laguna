@@ -102,6 +102,11 @@ export async function crearVacante(datos) {
   return data.vacante;
 }
 
+export async function actualizarVacante(id, datos) {
+  const { data } = await cliente.put(`/vacantes/${id}`, datos);
+  return data.vacante;
+}
+
 export async function eliminarVacante(id) {
   await cliente.delete(`/vacantes/${id}`);
 }
