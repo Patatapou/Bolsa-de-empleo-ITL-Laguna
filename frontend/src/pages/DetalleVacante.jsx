@@ -8,6 +8,17 @@ import { useAuth } from '../context/useAuth.js';
 import { eliminarVacante, obtenerVacante } from '../services/api.js';
 import { esCorreo, formatearFecha, formatearSalario, rutaDeRegreso } from '../utils/formato.js';
 
+function iniciales(nombre) {
+  return nombre
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((palabra) => palabra.charAt(0))
+    .join('')
+    .toUpperCase();
+}
+
 function NoDisponible() {
   return (
     <div className="contenedor pagina">
@@ -125,22 +136,31 @@ function Contenido({ id }) {
       {aviso && <Alerta tipo="exito">{aviso}</Alerta>}
 
       <header className="detalle-vacante__cabecera">
+        <div className="detalle-vacante__empresa-fila">
+          <div className="detalle-vacante__marca" aria-hidden="true">
+            {iniciales(vacante.empresa)}
+          </div>
+          <div>
+            <p className="detalle-vacante__empresa">{vacante.empresa}</p>
+            <p className="detalle-vacante__meta">
+              Publicada el{' '}
+              <time dateTime={vacante.createdAt}>{formatearFecha(vacante.createdAt)}</time>
+              {vacante.autor?.nombre && (
+                <>
+                  {' '}
+                  por <strong>{vacante.autor.nombre}</strong>
+                </>
+              )}
+            </p>
+          </div>
+        </div>
+
+        <h1>{vacante.titulo}</h1>
+
         <div className="detalle-vacante__etiquetas">
           <Insignia variante={vacante.modalidad}>{vacante.modalidad}</Insignia>
           <Insignia variante="neutra">{vacante.municipio}</Insignia>
         </div>
-
-        <h1>{vacante.titulo}</h1>
-        <p className="detalle-vacante__empresa">{vacante.empresa}</p>
-        <p className="detalle-vacante__meta">
-          Publicada el <time dateTime={vacante.createdAt}>{formatearFecha(vacante.createdAt)}</time>
-          {vacante.autor?.nombre && (
-            <>
-              {' '}
-              por <strong>{vacante.autor.nombre}</strong>
-            </>
-          )}
-        </p>
       </header>
 
       <div className="detalle-vacante__cuerpo">
@@ -168,9 +188,19 @@ function Contenido({ id }) {
 
           <section className="detalle-vacante__postular" aria-labelledby="postular-vacante">
             <h2 id="postular-vacante">Cómo postular</h2>
-            <p>Envía tu solicitud a:</p>
+            <p>Envía tu solicitud directamente a:</p>
             {esCorreo(vacante.contacto) ? (
-              <a href={`mailto:${vacante.contacto}`}>{vacante.contacto}</a>
+              <>
+                <a
+                  className="boton boton--primario detalle-vacante__postular-boton"
+                  href={`mailto:${vacante.contacto}`}
+                >
+                  Postular por correo
+                </a>
+                <p className="detalle-vacante__contacto-linea">
+                  o escribe a <a href={`mailto:${vacante.contacto}`}>{vacante.contacto}</a>
+                </p>
+              </>
             ) : (
               <p className="detalle-vacante__contacto">{vacante.contacto}</p>
             )}

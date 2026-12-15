@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
 import Boton from './Boton.jsx';
 import Insignia from './Insignia.jsx';
@@ -10,13 +10,21 @@ const ENLACES = [
   { a: '/vacantes/nueva', texto: 'Publicar' },
 ];
 
-function claseEnlace({ isActive }) {
-  return isActive ? 'navegacion__enlace navegacion__enlace--activo' : 'navegacion__enlace';
+function claseEnlace(activo) {
+  return activo ? 'navegacion__enlace navegacion__enlace--activo' : 'navegacion__enlace';
 }
 
 export default function Layout() {
   const { usuario, autenticado, esAdmin, cerrarSesion } = useAuth();
   const navegar = useNavigate();
+  const { pathname } = useLocation();
+
+  function estaActivo(enlace) {
+    if (enlace.a === '/vacantes') {
+      return pathname === '/vacantes' || (pathname.startsWith('/vacantes/') && pathname !== '/vacantes/nueva');
+    }
+    return pathname === enlace.a;
+  }
 
   function salir() {
     cerrarSesion();
@@ -35,7 +43,12 @@ export default function Layout() {
 
           <nav className="navegacion" aria-label="Navegación principal">
             {ENLACES.map((enlace) => (
-              <NavLink key={enlace.a} to={enlace.a} end={enlace.fin} className={claseEnlace}>
+              <NavLink
+                key={enlace.a}
+                to={enlace.a}
+                end={enlace.fin}
+                className={claseEnlace(estaActivo(enlace))}
+              >
                 {enlace.texto}
               </NavLink>
             ))}
@@ -54,7 +67,7 @@ export default function Layout() {
               </>
             ) : (
               <>
-                <NavLink to="/login" className="navegacion__enlace">
+                <NavLink to="/login" className="navegacion__enlace cabecera__entrar">
                   Entrar
                 </NavLink>
                 <NavLink to="/registro" className="boton boton--primario boton--compacto">
@@ -72,11 +85,27 @@ export default function Layout() {
 
       <footer className="pie">
         <div className="contenedor pie__interior">
-          <p>
-            <strong>Bolsa de empleo ITL / Laguna</strong>. Proyecto académico de Desarrollo Web
-            FullStack I.
+          <div className="pie__marca">
+            <p>
+              <strong>Bolsa de empleo ITL / Laguna</strong>
+            </p>
+            <p className="pie__texto">
+              Un puente entre el talento de la Comarca Lagunera y las empresas que buscan crecer
+              cerca de casa.
+            </p>
+          </div>
+
+          <nav className="pie__enlaces" aria-label="Enlaces del pie">
+            <Link to="/">Inicio</Link>
+            <Link to="/vacantes">Vacantes</Link>
+            <Link to="/vacantes/nueva">Publicar</Link>
+            {!autenticado && <Link to="/login">Entrar</Link>}
+          </nav>
+
+          <p className="pie__nota">
+            Proyecto académico de Desarrollo Web FullStack I. Datos de ejemplo ficticios de la
+            Comarca Lagunera.
           </p>
-          <p className="pie__nota">Datos de ejemplo ficticios de la Comarca Lagunera.</p>
         </div>
       </footer>
     </div>
