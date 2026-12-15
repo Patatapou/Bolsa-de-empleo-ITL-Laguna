@@ -1219,6 +1219,12 @@ svg {
   margin-bottom: 0.7rem;
 }
 
+.detalle-vacante__admin-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
 .confirmacion {
   max-width: 34rem;
   padding: 1rem 1.1rem;

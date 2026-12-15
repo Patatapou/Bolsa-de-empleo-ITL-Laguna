@@ -189,9 +189,14 @@ function Contenido({ id }) {
           )}
 
           {!confirmando ? (
-            <Boton variante="peligro" onClick={() => setConfirmando(true)}>
-              Eliminar vacante
-            </Boton>
+            <div className="detalle-vacante__admin-acciones">
+              <Link to={`/vacantes/${vacante.id}/editar`} className="boton boton--secundario">
+                Editar vacante
+              </Link>
+              <Boton variante="peligro" onClick={() => setConfirmando(true)}>
+                Eliminar vacante
+              </Boton>
+            </div>
           ) : (
             <div className="confirmacion" role="group" aria-label="Confirmar eliminación">
               <p>¿Eliminar esta vacante? Esta acción no se puede deshacer.</p>
