@@ -14,6 +14,17 @@ function claseEnlace(activo) {
   return activo ? 'navegacion__enlace navegacion__enlace--activo' : 'navegacion__enlace';
 }
 
+function iniciales(nombre) {
+  return nombre
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((palabra) => palabra.charAt(0))
+    .join('')
+    .toUpperCase();
+}
+
 export default function Layout() {
   const { usuario, autenticado, esAdmin, cerrarSesion } = useAuth();
   const navegar = useNavigate();
@@ -57,9 +68,14 @@ export default function Layout() {
           <div className="cabecera__sesion">
             {autenticado ? (
               <>
-                <span className="cabecera__saludo">
-                  {usuario.nombre}
-                  <Insignia variante={esAdmin ? 'admin' : 'usuario'}>{usuario.rol}</Insignia>
+                <span className="cabecera__perfil">
+                  <span className="cabecera__avatar" aria-hidden="true">
+                    {iniciales(usuario.nombre)}
+                  </span>
+                  <span className="cabecera__saludo">
+                    <span className="cabecera__nombre">{usuario.nombre}</span>
+                    {esAdmin && <Insignia variante="admin">Admin</Insignia>}
+                  </span>
                 </span>
                 <Boton variante="fantasma" onClick={salir}>
                   Salir
