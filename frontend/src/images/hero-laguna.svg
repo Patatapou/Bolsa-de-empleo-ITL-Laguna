@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="titulo-hero">
+  <title id="titulo-hero">Mapa ilustrado de la Comarca Lagunera con los municipios conectados entre sí</title>
+  <defs>
+    <clipPath id="marco">
+      <rect width="800" height="600" rx="28" />
+    </clipPath>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfaf6" />
+      <stop offset="1" stop-color="#efe9da" />
+    </linearGradient>
+    <linearGradient id="terreno" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#e8dcc4" />
+      <stop offset="1" stop-color="#d3c2a2" />
+    </linearGradient>
+    <pattern id="grano" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1" fill="#0a2342" fill-opacity=".07" />
+    </pattern>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#06182d" flood-opacity=".18" />
+    </filter>
+  </defs>
+
+  <g clip-path="url(#marco)">
+    <rect width="800" height="600" fill="url(#fondo)" />
+    <rect width="800" height="600" fill="url(#grano)" />
+
+    <g fill="none" stroke="#a83e1c" stroke-opacity=".13" stroke-width="1.4">
+      <path d="M-40 118C120 74 214 170 356 126S610 56 850 118" />
+      <path d="M-40 154C120 110 214 206 356 162S610 92 850 154" />
+      <path d="M-40 190C120 146 214 242 356 198S610 128 850 190" />
+    </g>
+
+    <text x="48" y="68" fill="#0a2342" fill-opacity=".66" font-family="Archivo, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="3.4">COMARCA LAGUNERA</text>
+    <text x="48" y="96" fill="#0a2342" fill-opacity=".46" font-family="Archivo, system-ui, sans-serif" font-size="17" font-weight="600" letter-spacing="1.6">COAHUILA · DURANGO</text>
+
+    <circle cx="660" cy="132" r="58" fill="#a83e1c" />
+    <circle cx="660" cy="132" r="58" fill="none" stroke="#fbfaf6" stroke-opacity=".4" stroke-width="2" />
+    <circle cx="660" cy="132" r="76" fill="none" stroke="#a83e1c" stroke-opacity=".24" stroke-width="1.5" />
+
+    <path
+      d="M104 372C80 318 118 258 186 234C250 212 292 168 366 164C434 160 468 196 532 198C602 200 642 238 658 292C676 352 646 408 582 432C520 456 466 430 400 452C330 476 254 462 204 434C158 410 124 404 104 372Z"
+      fill="url(#terreno)"
+      stroke="#0a2342"
+      stroke-opacity=".3"
+      stroke-width="2.5"
+      filter="url(#sombra)"
+    />
+
+    <g fill="none" stroke="#0a2342" stroke-opacity=".28" stroke-width="2" stroke-dasharray="6 8">
+      <path d="M252 300L340 266L440 306L538 280L610 330" />
+      <path d="M340 266L390 378L440 306" />
+      <path d="M390 378L500 400L538 280" />
+    </g>
+
+    <g font-family="Archivo, system-ui, sans-serif" paint-order="stroke" stroke="#fbfaf6" stroke-width="6" stroke-linejoin="round">
+      <circle cx="252" cy="300" r="15" fill="#fbfaf6" stroke="#0a2342" stroke-width="3.5" paint-order="normal" />
+      <circle cx="252" cy="300" r="5.5" fill="#a83e1c" stroke="none" paint-order="normal" />
+      <text x="216" y="344" fill="#0a2342" font-size="27" font-weight="700">Lerdo</text>
+
+      <circle cx="340" cy="266" r="15" fill="#fbfaf6" stroke="#0a2342" stroke-width="3.5" paint-order="normal" />
+      <circle cx="340" cy="266" r="5.5" fill="#a83e1c" stroke="none" paint-order="normal" />
+      <text x="272" y="238" fill="#0a2342" font-size="27" font-weight="700">Gómez Palacio</text>
+
+      <circle cx="440" cy="306" r="20" fill="#0a2342" stroke="#fbfaf6" stroke-width="4" paint-order="normal" />
+      <circle cx="440" cy="306" r="7" fill="#fbfaf6" stroke="none" paint-order="normal" />
+      <text x="396" y="360" fill="#0a2342" font-size="31" font-weight="800">Torreón</text>
+
+      <circle cx="538" cy="280" r="15" fill="#fbfaf6" stroke="#0a2342" stroke-width="3.5" paint-order="normal" />
+      <circle cx="538" cy="280" r="5.5" fill="#a83e1c" stroke="none" paint-order="normal" />
+      <text x="490" y="252" fill="#0a2342" font-size="27" font-weight="700">Matamoros</text>
+
+      <circle cx="610" cy="330" r="15" fill="#fbfaf6" stroke="#0a2342" stroke-width="3.5" paint-order="normal" />
+      <circle cx="610" cy="330" r="5.5" fill="#a83e1c" stroke="none" paint-order="normal" />
+      <text x="568" y="376" fill="#0a2342" font-size="27" font-weight="700">San Pedro</text>
+
+      <circle cx="390" cy="378" r="15" fill="#fbfaf6" stroke="#0a2342" stroke-width="3.5" paint-order="normal" />
+      <circle cx="390" cy="378" r="5.5" fill="#a83e1c" stroke="none" paint-order="normal" />
+      <text x="248" y="420" fill="#0a2342" font-size="27" font-weight="700">Fco. I. Madero</text>
+
+      <circle cx="500" cy="400" r="12" fill="#fbfaf6" stroke="#a83e1c" stroke-width="3" paint-order="normal" />
+      <circle cx="500" cy="400" r="4.5" fill="#a83e1c" stroke="none" paint-order="normal" />
+    </g>
+
+    <g font-family="Archivo, system-ui, sans-serif">
+      <g transform="translate(730 216)">
+        <path d="M0 30L0 0M0 0L-8 12M0 0L8 12" fill="none" stroke="#0a2342" stroke-opacity=".6" stroke-width="2.5" />
+        <text x="0" y="52" fill="#0a2342" fill-opacity=".62" font-size="16" font-weight="700" text-anchor="middle">N</text>
+      </g>
+    </g>
+  </g>
+</svg>
